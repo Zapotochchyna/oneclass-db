@@ -1,0 +1,60 @@
+{
+  "subjects": [
+    {
+      "id": "8aa7e74a-4a91-4421-a037-7833e2975cf1",
+      "name": "Board Notes",
+      "content_groups": [
+        {
+          "id": "00000000-0000-0000-0000-000000000001",
+          "title": "shot 1",
+          "notes": [],
+          "files": [],
+          "images": [
+            "/Users/dobbikov/Desktop/Знімок екрана 2025-10-19 о 13.47.32.png",
+            "/Users/dobbikov/Desktop/Знімок екрана 2025-10-11 о 18.32.11.png"
+          ],
+          "videos": [],
+          "generated_tex": "documents/Board_Notes/shot_1/Board_Notes-shot_1.tex",
+          "generated_pdf": "documents/Board_Notes/shot_1/Board_Notes-shot_1.pdf"
+        },
+        {
+          "id": "00000000-0000-0000-0000-000000000002",
+          "title": "notes de prof",
+          "notes": [],
+          "files": [
+            "/Users/dobbikov/Library/CloudStorage/OneDrive-UniversitéParis-Saclay/Semester5/integration/cours/integration_ch1.pdf"
+          ],
+          "images": [],
+          "videos": [],
+          "generated_tex": "documents/Board_Notes/notes_de_prof/Board_Notes-notes_de_prof.tex",
+          "generated_pdf": "documents/Board_Notes/notes_de_prof/Board_Notes-notes_de_prof.pdf"
+        }
+      ],
+      "global_files": [],
+      "global_images": [],
+      "created_at": "2025-10-30T15:44:58.373027Z"
+    },
+    {
+      "id": "08a2d4bf-2e8c-4637-8664-207cd44eb0cc",
+      "name": "Measure Theory",
+      "content_groups": [
+        {
+          "id": "cd969cf8-b2e8-44a7-b8c0-84bb67983311",
+          "title": "poly_du_prof",
+          "notes": [],
+          "files": [
+            "subjects/08a2d4bf-2e8c-4637-8664-207cd44eb0cc/groups/cd969cf8-b2e8-44a7-b8c0-84bb67983311/files/integration_ch1.pdf"
+          ],
+          "images": [],
+          "videos": [],
+          "generated_tex": "documents/Measure_Theory/poly_du_prof/Measure_Theory-poly_du_prof.tex",
+          "generated_pdf": "documents/Measure_Theory/poly_du_prof/Measure_Theory-poly_du_prof.pdf"
+        }
+      ],
+      "global_files": [],
+      "global_images": [],
+      "created_at": "2025-11-02T18:20:20.121028Z"
+    }
+  ],
+  "updated_at": "2025-11-03T08:56:33.008075Z"
+}

@@ -1,0 +1,76 @@
+\documentclass{article}
+\usepackage{amssymb,amsmath,amsthm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{float}
+\usepackage{fancyhdr}
+\usepackage{array}
+\usepackage{listings}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[margin=1in]{geometry}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+\newtheorem{solution}{Solution}
+\newtheorem{example}{Example}
+
+\begin{document}
+\sloppy
+\section{Fonctions en escalier}
+\begin{definition}
+Une subdivision de l'intervalle $[a, b]$ est une famille finie de points $(a_0, a_1, \dots, a_N)$ telle que $a_0 = a < a_1 < a_2 < \dots < a_N = b$.
+On appelle pas de la subdivision l'écart maximum entre 2 points consécutifs : $h = \max_{j=0, N-1} (a_{j+1} - a_j)$.
+\end{definition}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{subdivision.png}
+\end{figure}
+
+\section{Fonctions caractéristiques de quelques distributions}
+
+\begin{table}[H]
+\centering
+\caption{Fonctions caractéristiques de quelques distributions}
+\label{tab:char_functions}
+\small
+\begin{tabular}{@{}l l l l l@{}}
+\toprule
+\textbf{Distribution} & \textbf{Paramètre} & \textbf{Support} & \textbf{Densité / Poids} & \textbf{Fct. car. $\varphi(t)$} \\
+\midrule
+\begin{tabular}{@{}l@{}}Normale \\ $\mathcal{N}_{\mu,\sigma^2}$\end{tabular} & \begin{tabular}{@{}l@{}}$\mu \in \mathbb{R}$ \\ $\sigma^2 > 0$\end{tabular} & $\mathbb{R}$ & $\frac{1}{\sqrt{2\pi}\sigma} \exp\left(-\frac{(x-\mu)^2}{2\sigma^2}\right)$ & $e^{i\mu t} e^{-\sigma^2 t^2/2}$ \\
+\rule{0pt}{4ex}
+\begin{tabular}{@{}l@{}}Uniforme \\ $U_{[0,a]}$\end{tabular} & $a > 0$ & $[0, a]$ & $1/a$ & $\frac{e^{iat}-1}{iat}$ \\
+\rule{0pt}{4ex}
+\begin{tabular}{@{}l@{}}Uniforme \\ $U_{[-a,a]}$\end{tabular} & $a > 0$ & $[-a, a]$ & $1/2a$ & $\frac{\sin(at)}{at}$ \\
+\rule{0pt}{4ex}
+\begin{tabular}{@{}l@{}}Triangulaire \\ $\text{Tri}_a$\end{tabular} & $a > 0$ & $[-a, a]$ & $\frac{1}{a}{\left(1-\frac{|x|}{a}\right)}^+$ & $2\frac{1-\cos(at)}{a^2t^2}$ \\
+\rule{0pt}{4ex}
+N.N. & $a > 0$ & $\mathbb{R}$ & $\frac{1}{\pi} \frac{1-\cos(ax)}{ax^2}$ & ${\left(1-\frac{|t|}{a}\right)}^+$ \\
+\rule{0pt}{4ex}
+\begin{tabular}{@{}l@{}}Gamma \\ $\Gamma_{\theta,r}$\end{tabular} & \begin{tabular}{@{}l@{}}$\theta > 0$ \\ $r > 0$\end{tabular} & $[0, \infty)$ & $\frac{\theta^r}{\Gamma(r)} x^{r-1} e^{-\theta x}$ & $(1-it/\theta)^{-r}$ \\
+\rule{0pt}{4ex}
+\begin{tabular}{@{}l@{}}Exponentielle \\ $\exp_\theta$\end{tabular} & $\theta > 0$ & $[0, \infty)$ & $\theta e^{-\theta x}$ & $\frac{\theta}{\theta-it}$ \\
+\rule{0pt}{4ex}
+\begin{tabular}{@{}l@{}}Exp. bilatérale \\ $\exp^2_\theta$\end{tabular} & $\theta > 0$ & $\mathbb{R}$ & $\frac{\theta}{2} e^{-\theta|x|}$ & $\frac{1}{1+(t/\theta)^2}$ \\
+\rule{0pt}{4ex}
+\begin{tabular}{@{}l@{}}Cauchy \\ $\text{Cau}_a$\end{tabular} & $a > 0$ & $\mathbb{R}$ & $\frac{1}{a\pi} \frac{1}{1+(x/a)^2}$ & $e^{-a|t|}$ \\
+\rule{0pt}{4ex}
+\begin{tabular}{@{}l@{}}Binomiale \\ $b_{n,p}$\end{tabular} & \begin{tabular}{@{}l@{}}$n \in \mathbb{N}$ \\ $p \in [0, 1]$\end{tabular} & $\{0, \dots, n\}$ & $\binom{n}{k} p^k (1-p)^{n-k}$ & $((1-p)+pe^{it})^n$ \\
+\rule{0pt}{4ex}
+\begin{tabular}{@{}l@{}}Binomiale \\ négative \\ $b_{r,p}$\end{tabular} & \begin{tabular}{@{}l@{}}$r > 0$ \\ $p \in (0, 1]$\end{tabular} & $\mathbb{N}_0$ & $\binom{-r}{k} p^r (-(1-p))^k$ & ${\left(\frac{p}{1-(1-p)e^{it}}\right)}^r$ \\
+\rule{0pt}{4ex}
+\begin{tabular}{@{}l@{}}Poisson \\ $\text{Poi}_\lambda$\end{tabular} & $\lambda > 0$ & $\mathbb{N}_0$ & $e^{-\lambda} \frac{\lambda^k}{k!}$ & $\exp(\lambda(e^{it}-1))$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\end{document}

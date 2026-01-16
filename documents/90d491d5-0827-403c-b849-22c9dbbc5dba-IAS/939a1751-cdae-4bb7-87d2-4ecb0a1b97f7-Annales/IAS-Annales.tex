@@ -1,0 +1,398 @@
+\documentclass{article}
+\usepackage{amssymb,amsmath,amsthm}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{textcomp}
+\usepackage[french]{babel}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{float}
+\usepackage{fancyhdr}
+\usepackage{array}
+\usepackage{listings}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[margin=1in]{geometry}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+\newtheorem{solution}{Solution}
+\newtheorem{example}{Example}
+
+\begin{document}
+\sloppy
+
+\section*{TP noté}
+\subsection*{Rappels des conseils donnés avant le TP}
+\begin{itemize}
+    \item avant de terminer, faire Kernel > Restart \& Run All. Si lorsque nous corrigeons, le code plante parce qu'il ne doit pas être exécuté dans l'ordre où il apparaît, nous considérerons le code comme défaillant.
+    \item \textbf{renommez le fichier de rendu en y insérant vos nom et prénoms}, et inscrivez aussi vos nom et prénoms dans le fichier (une case sera prévue).
+    \item \textbf{enregistrez fréquemment} (ctrl+S), quitte à faire des copies.
+    \item prenez les questions dans l'ordre qui vous convient le mieux. Il y aura plusieurs parties indépendantes.
+    \item lisez bien les questions. Ce sera assez guidé, mais il faut bien comprendre l'objectif de chaque question.
+    \item si le code met trop de temps à s'exécuter, ce n'est pas normal: interrompez l'exécution.
+    \item \textbf{à la fin, faites Kernel > Restart \& Run All, enregistrez votre travail et déconnectez vous}, nous récupérerons vos travaux automatiquement.
+\end{itemize}
+
+\subsection*{Plan}
+\begin{itemize}
+    \item Partie 1: calculs de gradients (2 points)
+    \item Partie 2: descente de gradient (10 points)
+    \item Partie 3: Optimisation de 1 hyper-paramètre (7 points)
+    \item Partie 4: erreur dans un code (2 points)
+\end{itemize}
+ce qui fait 21 points, ce sera tronqué à 20.
+
+\vspace{1cm}
+\textbf{NOM: CORRECTION}
+
+\textbf{Prénom: du Prof}
+
+\begin{lstlisting}[breaklines]
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+import sklearn
+import sklearn.datasets
+import sklearn.model_selection
+import sklearn.svm
+import sklearn.decomposition
+import matplotlib.image as mpimg
+\end{lstlisting}
+
+\section{Partie 1: calculs de gradients (2 points)}
+
+\subsection{Question 1.1: (1.5 point)}
+Soit $J_1(\vec{w}) = w_0 + x_0 + w_1x_1 + w_2^2x_2 + w_3w_4x_3^2 - w_4x_4$.
+
+Calculez $\nabla J_1(\vec{w})$ en fonction de $\vec{w}$ et des constantes $(x_0, x_1, x_2, x_3, x_4)$.
+
+\begin{lstlisting}[breaklines]
+def J1(w,x):
+    return w[0]+ x[0]+ w[1]*x[1] + w[2]**2*x[2] + w[3]*w[4]*x[3]**2 - w[4]*x[4]
+\end{lstlisting}
+
+\begin{lstlisting}[breaklines]
+def gradient_de_J1(w,x):
+    return ## TODO
+\end{lstlisting}
+
+\begin{solution}
+Le gradient de $J_1$ est: $\nabla J_1(\vec{w}) = (1, x_1, 2w_2x_2, w_4x_3^2, w_3x_3^2 - x_4)$.
+\begin{lstlisting}[breaklines]
+def gradient_de_J1(w,x):
+    return np.array([1, x[1], 2*w[2]*x[2] , w[4]*x[3]**2, w[3]*x[3]**2 - x[4]])
+\end{lstlisting}
+\end{solution}
+
+\subsection{Question 1.2: (0.5 point)}
+Soit $J_2(\vec{w}) = \vec{w} \cdot \vec{x}$ (produit scalaire de $\vec{w}$ et $\vec{x}$)
+
+Calculez $\nabla J_2(\vec{w})$ en fonction de $\vec{w}$ et de $\vec{x}$.
+\begin{solution}
+Le gradient de $J_2$ par rapport à $\vec{w}$ est simplement $\vec{x}$.
+\begin{lstlisting}[breaklines]
+def gradient_de_J2(w,x):
+    return x ## TODO
+\end{lstlisting}
+\end{solution}
+
+\section{Partie 2: descente de gradient (total: 10 points)}
+
+\subsection{Question 2.1: définition du modèle (1 point, très facile)}
+On va chercher à faire une régression linéaire: $f_{\vec{w}}(\vec{x}_n) = \vec{w} \cdot \vec{x}_n$.
+Compléter la fonction suivante, qui calcule la sortie du modèle, c.a.d. qui calcule $f_{\vec{w}}(\vec{x}_n)$:
+\begin{lstlisting}[breaklines]
+def fw(w,x):
+    ## remarque : votre code doit fonctionner quel que soit la dimension
+    return x@w ## TODO
+\end{lstlisting}
+
+\subsection{Question 2.2: calcul du gradient (2 points)}
+On se donne une fonction cout J qui ressemble à celle de la moyenne des carrés des erreurs (Mean Squared Error), mais ici on met à la puissance 4 au lieu de la puissance 2, c'est donc l'erreur quartique moyenne (au lieu de quadratique)
+\[ J(\vec{w}, X,Y) = \frac{1}{4N} \sum_{n} (f_{\vec{w}}(x_n) - y_n)^4 \]
+Pour ne pas vous bloquer (et parce que ça a été fait en TD), on vous donne le gradient de J:
+\[ \nabla J(\vec{w}, X, Y) = \frac{1}{N} \sum_{n} (f_{\vec{w}}(x_n) - y_n)^3 \vec{x}_n \]
+Complétez le code ci dessous afin de calculer le gradient de J:
+\begin{lstlisting}[breaklines]
+def gradient_de_J(w,X,Y):
+    N = X.shape[0]
+    return 1/N * (fw(w,X)-Y)**3 @ X
+\end{lstlisting}
+
+\subsection{Question 2.3: initialisation de w (1 point, facultative)}
+Initialiser le vecteur $\vec{w}$ de sorte que:
+\begin{itemize}
+    \item il soit automatiquement de la bonne dimension, notée $D$ (dimension des données $X$).
+    \item il soit aléatoire, avec valeur moyenne des coefficients $w_0, w_1, \dots$ qui soit proche de 0.
+\end{itemize}
+Concrètement, vous pouvez prendre la loi uniforme dans $\left[-\frac{1}{\sqrt{D}}, \frac{1}{\sqrt{D}}\right]$ ou bien la loi normale centrée et de variance $\frac{1}{D}$.
+
+\begin{lstlisting}[breaklines]
+def initialiser_w(D):
+    # Pour la loi normale N(0, 1/D), l'écart-type est sqrt(1/D) = D**-0.5
+    return np.random.normal(0,D**-0.5, D) ## TODO
+\end{lstlisting}
+
+\subsection{Question 2.4: Descente de Gradient, sans fioritures (2 points)}
+Écrire une méthode \texttt{fit} qui implémente le coeur de l'algorithme de descente de gradient.
+On suggère les hyper-paramètres suivants:
+\begin{itemize}
+    \item $\eta = 0.001$ pour le taux d'apprentissage: \texttt{eta=0.001}
+    \item pour le nombre d'iterations maximal: 100
+    \item pour l'initialisation de $\vec{w}$: (cf. question précédente)
+\end{itemize}
+Pour le moment, on retourne juste la valeur de $\vec{w}$ trouvée, on ne fait pas de suivi.
+\begin{lstlisting}[breaklines]
+eta = 0.001
+ITERMAX = 100
+
+def fit(X, Y, eta, ITERMAX):
+    ## TODO
+    D = X.shape[1]
+    w = initialiser_w(D)
+    for i in range(ITERMAX):
+        w -= eta*gradient_de_J(w,X,Y)
+    return w
+\end{lstlisting}
+
+\subsection{Question 2.5: Descente de Gradient, décorée (3 points)}
+Reprendre ci-dessous votre fonction de fit, en y ajoutant du suivi:
+\begin{itemize}
+    \item calculer à chaque itération de la descente de gradient, la valeur de $J(\vec{w})$
+    \item calculer aussi la norme du déplacement dans l'espace des paramètres, $\eta ||\nabla_{\vec{w}} J(\vec{w})||$. Aide: pour calculer la norme d'un vecteur, on peut utiliser \texttt{np.linalg.norm}
+    \item conserver ces valeurs dans des tableaux (\texttt{np.array})
+    \item afficher l'évolution de ces valeurs avec \texttt{plt.plot} (le code est fourni)
+\end{itemize}
+
+\begin{lstlisting}[breaklines]
+def valeur_de_J(w,X,Y):
+    N = X.shape[0]
+    return 1/(4*N) * ((fw(w,X)-Y)**4).sum()
+
+def fit2(X, Y, eta, ITERMAX):
+    ## TODO
+    D = X.shape[1]
+    w = initialiser_w(D)
+    valeurs_de_J = np.zeros(ITERMAX)
+    deplacements_de_J = np.zeros(ITERMAX)
+    for i in range(ITERMAX):
+        delta = eta*gradient_de_J(w,X,Y)
+        w -= delta
+        valeurs_de_J[i] = valeur_de_J(w,X,Y)
+        deplacements_de_J[i] = np.linalg.norm(delta)
+    return w, valeurs_de_J, deplacements_de_J
+\end{lstlisting}
+Une fois que votre code fonctionne, faites le tourner avec eta plus grand et bcp bcp plus d'itérations:
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{question2-5.png}
+    \caption{Suivi de la descente de gradient.}
+\end{figure}
+
+\subsection{Question 2.6: Descente de Gradient, décorée: interprétation (1 points)}
+On vous fourni le graphe que vous devriez obtenir (a peu près: si vous n'avez pas exactement la meme chose, votre réponse précédente n'est pas pour autant fausse !)
+
+\begin{itemize}
+    \item que se passe-t-il jusqu'à l'itération \textasciitilde200 - 500 ?
+    \begin{solution}
+    L'algorithme de descente de gradient suit une pente assez forte, les variations des poids (les deltas) sont grands.
+    \end{solution}
+    \item que se passe-t-il après l'itération \textasciitilde500 - 1000 ?
+    \begin{solution}
+    L'algorithme de descente de gradient a pratiquement convergé, il n'y a plus tellement de variation de valeurs à faire, donc les deltas deviennent très petits, et J est pratiquement constant.
+    \end{solution}
+\end{itemize}
+
+\section{Partie 3: Optimisation de 1 hyper-paramètre (7 points)}
+Ici on va optimiser un hyper-paramètre. On sera amené à utiliser:
+\begin{itemize}
+    \item \texttt{sklearn.model\_selection.train\_test\_split}
+    \item \texttt{sklearn.svm.LinearSVC}
+    \item \texttt{sklearn.model\_selection.cross\_validate}
+\end{itemize}
+On commence par vous donner qq éléments:
+\begin{itemize}
+    \item on charge les données
+    \item on fait un partage train+validation (80\%) / test (20\%)
+    \item on présente un exemple de fit du modèle qui sera utilisé, à savoir, un classifieur SVM linéaire (sans noyau), \texttt{sklearn.svm.LinearSVC}, dont l'hyper-paramètre à ajuster sera C.
+\end{itemize}
+
+\begin{lstlisting}[breaklines]
+X,Y = sklearn.datasets.load_digits(n_class=10, return_X_y=True)
+X_trainval, X_test, Y_trainval, Y_test\
+    = sklearn.model_selection.train_test_split(X, Y, \
+                                                test_size=0.2, \
+                                                random_state=7)
+
+## exemple pour C = 1
+C=1
+monModele = sklearn.svm.LinearSVC(C=C, max_iter=1000, dual = False)
+monModele.fit(X_trainval, Y_trainval)
+monModele.score(X_trainval, Y_trainval)
+\end{lstlisting}
+
+\subsection{Question 3.1: optimisation de C (3 points)}
+\begin{itemize}
+    \item Faites varier C de façon géométrique (par exemple de $10^{-6}$ à $10^2$, par un facteur 10 à chaque fois), et pour chaque valeur de C, faites une validation croisée (Cross-Validation) à 5 plis.
+    \item Stockez les résultats dans des tableaux \texttt{trainScore}, \texttt{validScore}
+\end{itemize}
+Pensez à utiliser \texttt{sklearn.model\_selection.cross\_validate}.
+
+\begin{lstlisting}[breaklines]
+plage_de_valeurs_pour_C = np.logspace(-6,2, num=9)
+nombreDePlisDeCV = 5
+trainScore = np.zeros((plage_de_valeurs_pour_C.shape[0], nombreDePlisDeCV))
+validScore = np.zeros((plage_de_valeurs_pour_C.shape[0], nombreDePlisDeCV))
+
+for i, C in enumerate(plage_de_valeurs_pour_C):
+    monModele = sklearn.svm.LinearSVC(C=C,max_iter=1000, dual = False, tol=1e-3)
+    myCV = sklearn.model_selection.cross_validate(monModele, \
+                                                  X_trainval, Y_trainval, \
+                                                  cv = nombreDePlisDeCV, return_train_score=True)
+    trainScore[i] = myCV['train_score']
+    validScore[i] = myCV['test_score']
+\end{lstlisting}
+Affichez le résultat sous forme graphique.
+
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{question3-1.png}
+    \caption{Scores en fonction de C.}
+\end{figure}
+
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{question3-1-best.png}
+    \caption{Scores en fonction de C, avec le meilleur point de validation.}
+\end{figure}
+
+\subsection{Analyse des résultats}
+\begin{itemize}
+    \item quelle est la meilleure valeur à prendre pour C ? Pourquoi ?
+    \begin{solution}
+    $10^{-3}$ et $10^{-2}$ sont acceptables: meilleure validation score pour le premier, et pour le second, tres bon validation score mais avec moins de variance.
+    \end{solution}
+    
+    \item en lisant un peu la doc de la librairie, de quoi C est il l'analogue ? Comment peut on interpréter la courbe d'entrainement?
+    \begin{solution}
+    C est l'analogue d'une \textit{régularisation}, ou autrement dit, \textit{controle la complexité du modèle}. (il faut faire apparaitre l'un au moins de ces 2 mots clefs). Le paramètre C est l'inverse de la force de régularisation. Un petit C correspond à une forte régularisation.
+    
+    Le train score augmente de façon monotone lorsqu'on diminue le taux de régularisation (c'est-à-dire quand C augmente).
+    
+    le validation score, lui, a un optimum.
+    \end{solution}
+\end{itemize}
+
+\subsection{Question 3.3: prédiction: (3 points)}
+\begin{itemize}
+    \item au vu du résultat de la question 3.1 et de votre choix fait en 3.2, quelle est la valeur (ou plage de valeurs) attendue pour le score de test ? (0.5 point)
+    \begin{solution}
+    on s'attend à ce que le score de test soit compris dans la barre d'incertitude affichée dans le plot précédent. Pour $C=10^{-3}$, l'intervalle est approximativement $[0.95, 0.98]$.
+    \end{solution}
+    
+    \item en utilisant autant de données qu'il est permis, entrainez le modèle pour la meilleure valeur de C possible, puis calculez le score de test. (2 points)
+    \begin{lstlisting}[breaklines]
+# en utilisant autant de donnees qu'il est permis,
+# entrainez le modele pour la meilleure valeur de `C` possible,
+# puis calculez le score de test.
+
+## TODO
+C_choisi = 10**-3
+monModele = sklearn.svm.LinearSVC(C=C_choisi, max_iter=2000, dual = False)
+monModele.fit(X_trainval, Y_trainval)
+score_train = monModele.score(X_trainval, Y_trainval)
+score_test = monModele.score(X_test, Y_test)
+print(f"Score d'entraînement: {score_train:.4f}")
+print(f"Score de test: {score_test:.4f}")
+# (0.9832985386221295, 0.95) from original notebook
+    \end{lstlisting}
+
+    \item La valeur trouvée est elle conforme à vos attentes (par rapport à la figure faite en question 3.1)? (0.5 point)
+    \begin{solution}
+    Avec 0.95, On est très légèrement en dessous de l'intervalle attendu, mais bon, on avait fait que 5 splits, donc en gros c'est dans la plage de valeurs attendues (la mesure donnée par le min et max sur 5 points n'est pas parfaite de toute façon). Donc oui, la CV a permis d'estimer la valeur que pourrait avoir le score de test.
+    \end{solution}
+\end{itemize}
+
+\section{Partie 4: erreur dans un code (2 points)}
+\begin{lstlisting}[breaklines]
+## ce code la est valide, on charge simplement les donnees:
+X,Y = sklearn.datasets.load_digits(n_class=10, return_X_y=True)
+# Correction de la coquille: X = X.max() -> X = X/X.max()
+# pour mettre X (les intensites de niveaux de gris) entre 0 et 1
+X = X / X.max() 
+X_train, X_valid, Y_train, Y_valid = sklearn.model_selection.train_test_split(
+    X, Y, test_size=0.2, random_state=7
+)
+\end{lstlisting}
+Voici un code qui comporte une erreur (conceptuelle). Quelle est elle ?
+\begin{lstlisting}[breaklines]
+## l'erreur est a chercher dans ce bloc:
+preProc = sklearn.decomposition.PCA(n_components=10)
+preProc.fit(X_train)
+X_Transformed = preProc.transform(X)
+X_train_Transformed = preProc.transform(X_train)
+X_valid_Transformed = preProc.transform(X_valid)
+
+## on fit le modele sur les donnees transformees
+## et on evalue les performances
+clf = sklearn.svm.SVC(C=1, kernel='poly', degree=3)
+clf.fit(X_Transformed, Y)
+trainscore = clf.score(X_train_Transformed, Y_train)
+validscore = clf.score(X_valid_Transformed, Y_valid)
+print("train score=", trainscore)
+print("valid score=", validscore)
+
+# train score= 0.9846903270702854
+# valid score= 0.9861111111111112
+\end{lstlisting}
+
+\begin{itemize}
+    \item Proposez une correction (1.5 points)
+    \begin{solution}
+    L'erreur est dans la ligne \texttt{clf.fit(X\_Transformed, Y)}. Le modèle est entraîné sur l'ensemble des données (entraînement + validation), ce qui cause une fuite de données (data leakage). Il faut entraîner le modèle uniquement sur les données d'entraînement transformées: \texttt{X\_train\_Transformed}.
+    
+    Il faut entrainer le modèle sur \texttt{X\_train\_Transformed}, pas sur \texttt{X\_Transformed}:
+    \begin{lstlisting}[breaklines]
+## copiez-collez le code a corriger ici, et corrigez le
+## l'erreur est a chercher dans ce bloc:
+preProc = sklearn.decomposition.PCA(n_components=10)
+preProc.fit(X_train)
+# X_Transformed = preProc.transform(X) # Inutile pour l'entraînement
+X_train_Transformed = preProc.transform(X_train)
+X_valid_Transformed = preProc.transform(X_valid)
+
+## on fit le modele sur les donnees transformees
+## et on evalue les performances
+clf = sklearn.svm.SVC(C=1, kernel='poly', degree=3)
+# CORRECTION: on entraîne sur le jeu d'entraînement seulement
+clf.fit(X_train_Transformed, Y_train)
+trainscore = clf.score(X_train_Transformed, Y_train)
+validscore = clf.score(X_valid_Transformed, Y_valid)
+print("train score=", trainscore)
+print("valid score=", validscore)
+
+# train score= 0.9832985386221295
+# valid score= 0.9555555555555556
+    \end{lstlisting}
+    \end{solution}
+
+    \item Expliquez le changement de performance (0.5 point)
+    \begin{solution}
+    L'erreur était que on entraînait sur toutes les données (train+val) donc il n'y avait en fait pas de validation set. Le modèle avait déjà vu les données de "validation" pendant son entraînement. Donc la performance de "validation" était la même qu'en train. Avec un split correct, comme attendu, la performance en validation est légèrement moins bonne que la performance en entraînement.
+    \end{solution}
+\end{itemize}
+
+\end{document}

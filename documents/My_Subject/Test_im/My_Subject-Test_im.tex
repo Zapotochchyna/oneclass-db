@@ -1,0 +1,91 @@
+\documentclass{article}
+\usepackage{booktabs}
+\usepackage{amssymb,amsmath,amsthm}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{float}
+\usepackage{fancyhdr}
+\usepackage{array}
+\usepackage{listings}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[margin=1in]{geometry}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+\newtheorem{solution}{Solution}
+\newtheorem{example}{Example}
+
+\begin{document}
+\sloppy
+
+\section{Fonctions en escalier}
+
+\begin{definition}
+Une subdivision de l'intervalle $[a, b]$ est une famille finie de points $(a_0, a_1, \dots, a_N)$ telle que $a_0 = a < a_1 < a_2 < \dots < a_N = b$.
+On appelle pas de la subdivision l'écart maximum entre 2 points consécutifs : $h = \max_{j=0, \dots, N-1} (a_{j+1} - a_j)$.
+\end{definition}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{subdivision.png}
+\end{figure}
+
+\section{Fonctions caractéristiques de quelques distributions}
+
+\begin{table}[H]
+    \centering
+    \caption{Fonctions caractéristiques de quelques distributions}
+    \label{tab:char_functions}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{lllll}
+        \toprule
+        \textbf{Distribution} & \textbf{Paramètre} & \textbf{sur} & \textbf{Densité / Poids} & \textbf{Fonct. carac. $\varphi(t)$} \\
+        \textbf{Nom Symbole} & & & & \\
+        \midrule
+        Normal & $\mu \in \mathbb{R}$ & $\mathbb{R}$ & $\frac{1}{\sqrt{2\pi}\sigma^2} \exp\left(-\frac{(x-\mu)^2}{2\sigma^2}\right)$ & $e^{i\mu t} \cdot e^{-\sigma^2 t^2 / 2}$ \\
+        $\mathcal{N}_{\mu, \sigma^2}$ & $\sigma^2 > 0$ & & & \\
+        \midrule
+        Uniforme & $a > 0$ & $[0, a]$ & $1/a$ & $\frac{e^{iat}-1}{iat}$ \\
+        $U_{[0,a]}$ & & & & \\
+        \midrule
+        Uniforme & $a > 0$ & $[-a, a]$ & $1/2a$ & $\frac{\sin(at)}{at}$ \\
+        $U_{[-a,a]}$ & & & & \\
+        \midrule
+        Triangle & $a > 0$ & $[-a, a]$ & $\frac{1}{a}\left(1-|x|/a\right)^+$ & $2\frac{1-\cos(at)}{a^2t^2}$ \\
+        $\text{Tri}_a$ & & & & \\
+        \midrule
+        N.N. & $a > 0$ & $\mathbb{R}$ & $\frac{1}{\pi}\frac{1-\cos(ax)}{ax^2}$ & $\left(1-|t|/a\right)^+$ \\
+        \midrule
+        Gamma & $\theta > 0$ & $[0, \infty)$ & $\frac{\theta^r}{\Gamma(r)} x^{r-1} e^{-\theta x}$ & $(1-it/\theta)^{-r}$ \\
+        $\Gamma_{\theta, r}$ & $r > 0$ & & & \\
+        \midrule
+        Exponentielle & $\theta > 0$ & $[0, \infty)$ & $\theta e^{-\theta x}$ & $\frac{\theta}{\theta-it}$ \\
+        $\exp_\theta$ & & & & \\
+        \midrule
+        Exponentielle bilatérale & $\theta > 0$ & $\mathbb{R}$ & $\frac{\theta}{2} e^{-\theta|x|}$ & $\frac{1}{1+(t/a)^2}$ \\
+        $\exp^2_\theta$ & & & & \\
+        \midrule
+        Cauchy & $a > 0$ & $\mathbb{R}$ & $\frac{1}{a\pi}\frac{1}{1+(x/a)^2}$ & $e^{-a|t|}$ \\
+        $\text{Cau}_a$ & & & & \\
+        \midrule
+        Binomiale & $n \in \mathbb{N}$ & $\{0, \dots, n\}$ & $\binom{n}{k} p^k (1-p)^{n-k}$ & $((1-p)+pe^{it})^n$ \\
+        $b_{n,p}$ & $p \in [0, 1]$ & & & \\
+        \midrule
+        Binomiale négative & $r > 0$ & $\mathbb{N}_0$ & $\binom{-r}{k} (-p)^k (1-p)^k$ & $\left(\frac{p}{1-(1-p)e^{it}}\right)^r$ \\
+        $b_{r,p}$ & $p \in (0, 1]$ & & & \\
+        \midrule
+        Poisson & $\lambda > 0$ & $\mathbb{N}_0$ & $e^{-\lambda}\frac{\lambda^k}{k!}$ & $\exp(\lambda(e^{it}-1))$ \\
+        $\text{Poi}_\lambda$ & & & & \\
+        \bottomrule
+    \end{tabular}
+    }
+\end{table}
+
+\end{document}

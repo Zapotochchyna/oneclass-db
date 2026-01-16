@@ -1,0 +1,144 @@
+{
+  "subjects": [
+    {
+      "id": "c698ba63-efca-4a7a-a80e-dc867e9e819f",
+      "name": "My Subject",
+      "content_groups": [
+        {
+          "id": "2db8cfea-ff78-4bd9-865d-dd937a12c4b3",
+          "title": "Test im",
+          "notes": [],
+          "files": [],
+          "images": [
+            "accounts/2/subjects/c698ba63-efca-4a7a-a80e-dc867e9e819f/groups/2db8cfea-ff78-4bd9-865d-dd937a12c4b3/images/______________2025-10-19___13.47.32.png",
+            "accounts/2/subjects/c698ba63-efca-4a7a-a80e-dc867e9e819f/groups/2db8cfea-ff78-4bd9-865d-dd937a12c4b3/images/______________2025-10-11___18.32.11.png"
+          ],
+          "videos": [],
+          "generated_tex": "documents/c698ba63-efca-4a7a-a80e-dc867e9e819f-My_Subject/2db8cfea-ff78-4bd9-865d-dd937a12c4b3-Test_im/My_Subject-Test_im.tex",
+          "generated_pdf": "documents/c698ba63-efca-4a7a-a80e-dc867e9e819f-My_Subject/2db8cfea-ff78-4bd9-865d-dd937a12c4b3-Test_im/My_Subject-Test_im.pdf"
+        }
+      ],
+      "global_files": [],
+      "global_images": [],
+      "created_at": "2025-11-03T08:48:01.247648Z"
+    },
+    {
+      "id": "eea49366-fa54-441b-a690-cf2d71815679",
+      "name": "Probas",
+      "content_groups": [
+        {
+          "id": "b0a79adf-b550-413f-9e8e-b67c57f791d9",
+          "title": "TD8",
+          "notes": [],
+          "files": [
+            "accounts/2/subjects/eea49366-fa54-441b-a690-cf2d71815679/groups/b0a79adf-b550-413f-9e8e-b67c57f791d9/files/TD8.pdf"
+          ],
+          "images": [
+            "accounts/2/subjects/eea49366-fa54-441b-a690-cf2d71815679/groups/b0a79adf-b550-413f-9e8e-b67c57f791d9/images/IMG_0638.HEIC"
+          ],
+          "videos": [],
+          "generated_tex": "documents/eea49366-fa54-441b-a690-cf2d71815679-Probas/b0a79adf-b550-413f-9e8e-b67c57f791d9-TD8/Probas-TD8.tex",
+          "generated_pdf": "documents/eea49366-fa54-441b-a690-cf2d71815679-Probas/b0a79adf-b550-413f-9e8e-b67c57f791d9-TD8/Probas-TD8.pdf"
+        },
+        {
+          "id": "12fdf3ce-da46-4e59-ab30-ceab888c2807",
+          "title": "TD8-sol",
+          "notes": [],
+          "files": [
+            "accounts/2/subjects/eea49366-fa54-441b-a690-cf2d71815679/groups/12fdf3ce-da46-4e59-ab30-ceab888c2807/files/TD8.pdf"
+          ],
+          "images": [],
+          "videos": [],
+          "generated_tex": "documents/eea49366-fa54-441b-a690-cf2d71815679-Probas/12fdf3ce-da46-4e59-ab30-ceab888c2807-TD8-sol/Probas-TD8-sol.tex",
+          "generated_pdf": "documents/eea49366-fa54-441b-a690-cf2d71815679-Probas/12fdf3ce-da46-4e59-ab30-ceab888c2807-TD8-sol/Probas-TD8-sol.pdf"
+        }
+      ],
+      "global_files": [],
+      "global_images": [],
+      "created_at": "2025-11-04T12:34:17.438528Z"
+    },
+    {
+      "id": "1fa20ede-3352-4dd5-9b39-6adba0ddf8ed",
+      "name": "Integration",
+      "content_groups": [
+        {
+          "id": "ccee0500-2b77-4e7c-a71e-e8a37f6fae02",
+          "title": "TD6",
+          "notes": [],
+          "files": [],
+          "images": [
+            "accounts/2/subjects/1fa20ede-3352-4dd5-9b39-6adba0ddf8ed/groups/ccee0500-2b77-4e7c-a71e-e8a37f6fae02/images/WhatsApp_Image_2025-11-07_at_09.00.08.jpeg",
+            "accounts/2/subjects/1fa20ede-3352-4dd5-9b39-6adba0ddf8ed/groups/ccee0500-2b77-4e7c-a71e-e8a37f6fae02/images/WhatsApp_Image_2025-11-07_at_09.05.51.jpeg",
+            "accounts/2/subjects/1fa20ede-3352-4dd5-9b39-6adba0ddf8ed/groups/ccee0500-2b77-4e7c-a71e-e8a37f6fae02/images/WhatsApp_Image_2025-11-07_at_09.20.04.jpeg",
+            "accounts/2/subjects/1fa20ede-3352-4dd5-9b39-6adba0ddf8ed/groups/ccee0500-2b77-4e7c-a71e-e8a37f6fae02/images/WhatsApp_Image_2025-11-07_at_09.20.04__1_.jpeg",
+            "accounts/2/subjects/1fa20ede-3352-4dd5-9b39-6adba0ddf8ed/groups/ccee0500-2b77-4e7c-a71e-e8a37f6fae02/images/WhatsApp_Image_2025-11-07_at_09.43.58.jpeg",
+            "accounts/2/subjects/1fa20ede-3352-4dd5-9b39-6adba0ddf8ed/groups/ccee0500-2b77-4e7c-a71e-e8a37f6fae02/images/WhatsApp_Image_2025-11-07_at_09.44.03.jpeg",
+            "accounts/2/subjects/1fa20ede-3352-4dd5-9b39-6adba0ddf8ed/groups/ccee0500-2b77-4e7c-a71e-e8a37f6fae02/images/WhatsApp_Image_2025-11-07_at_09.44.04.jpeg",
+            "accounts/2/subjects/1fa20ede-3352-4dd5-9b39-6adba0ddf8ed/groups/ccee0500-2b77-4e7c-a71e-e8a37f6fae02/images/WhatsApp_Image_2025-11-07_at_09.44.04__1_.jpeg",
+            "accounts/2/subjects/1fa20ede-3352-4dd5-9b39-6adba0ddf8ed/groups/ccee0500-2b77-4e7c-a71e-e8a37f6fae02/images/WhatsApp_Image_2025-11-07_at_10.14.04.jpeg",
+            "accounts/2/subjects/1fa20ede-3352-4dd5-9b39-6adba0ddf8ed/groups/ccee0500-2b77-4e7c-a71e-e8a37f6fae02/images/WhatsApp_Image_2025-11-07_at_10.14.04__1_.jpeg",
+            "accounts/2/subjects/1fa20ede-3352-4dd5-9b39-6adba0ddf8ed/groups/ccee0500-2b77-4e7c-a71e-e8a37f6fae02/images/WhatsApp_Image_2025-11-07_at_10.14.04__2_.jpeg",
+            "accounts/2/subjects/1fa20ede-3352-4dd5-9b39-6adba0ddf8ed/groups/ccee0500-2b77-4e7c-a71e-e8a37f6fae02/images/WhatsApp_Image_2025-11-07_at_10.17.25.jpeg"
+          ],
+          "videos": [],
+          "generated_tex": "documents/1fa20ede-3352-4dd5-9b39-6adba0ddf8ed-Integration/ccee0500-2b77-4e7c-a71e-e8a37f6fae02-TD6/Integration-TD6.tex",
+          "generated_pdf": "documents/1fa20ede-3352-4dd5-9b39-6adba0ddf8ed-Integration/ccee0500-2b77-4e7c-a71e-e8a37f6fae02-TD6/Integration-TD6.pdf"
+        }
+      ],
+      "global_files": [],
+      "global_images": [],
+      "created_at": "2025-11-05T13:18:18.515129Z"
+    },
+    {
+      "id": "90d491d5-0827-403c-b849-22c9dbbc5dba",
+      "name": "IAS",
+      "content_groups": [
+        {
+          "id": "939a1751-cdae-4bb7-87d2-4ecb0a1b97f7",
+          "title": "Annales",
+          "notes": [],
+          "files": [
+            "accounts/2/subjects/90d491d5-0827-403c-b849-22c9dbbc5dba/groups/939a1751-cdae-4bb7-87d2-4ecb0a1b97f7/files/TP-not_-IAS-corrig_.pdf"
+          ],
+          "images": [],
+          "videos": [],
+          "generated_tex": null,
+          "generated_pdf": null
+        },
+        {
+          "id": "bb884b05-d406-4cd2-afc0-0e1ca8ba9320",
+          "title": "Cours",
+          "notes": [],
+          "files": [
+            "accounts/2/subjects/90d491d5-0827-403c-b849-22c9dbbc5dba/groups/bb884b05-d406-4cd2-afc0-0e1ca8ba9320/files/R_visions_L2_-_corr_lations-44-47.pdf",
+            "accounts/2/subjects/90d491d5-0827-403c-b849-22c9dbbc5dba/groups/bb884b05-d406-4cd2-afc0-0e1ca8ba9320/files/8-Chap_Bayesien_-_pages_47-55.pdf",
+            "accounts/2/subjects/90d491d5-0827-403c-b849-22c9dbbc5dba/groups/bb884b05-d406-4cd2-afc0-0e1ca8ba9320/files/2022-91-ArbresDeDecision.pdf",
+            "accounts/2/subjects/90d491d5-0827-403c-b849-22c9dbbc5dba/groups/bb884b05-d406-4cd2-afc0-0e1ca8ba9320/files/PCA.pdf",
+            "accounts/2/subjects/90d491d5-0827-403c-b849-22c9dbbc5dba/groups/bb884b05-d406-4cd2-afc0-0e1ca8ba9320/files/7-pre-traitements.pdf",
+            "accounts/2/subjects/90d491d5-0827-403c-b849-22c9dbbc5dba/groups/bb884b05-d406-4cd2-afc0-0e1ca8ba9320/files/qq_slides_sur_la_PCA.pdf",
+            "accounts/2/subjects/90d491d5-0827-403c-b849-22c9dbbc5dba/groups/bb884b05-d406-4cd2-afc0-0e1ca8ba9320/files/51-metriques.pdf",
+            "accounts/2/subjects/90d491d5-0827-403c-b849-22c9dbbc5dba/groups/bb884b05-d406-4cd2-afc0-0e1ca8ba9320/files/41-overfitting_validation_pre-proc.pdf",
+            "accounts/2/subjects/90d491d5-0827-403c-b849-22c9dbbc5dba/groups/bb884b05-d406-4cd2-afc0-0e1ca8ba9320/files/32-Feature_Maps.pdf",
+            "accounts/2/subjects/90d491d5-0827-403c-b849-22c9dbbc5dba/groups/bb884b05-d406-4cd2-afc0-0e1ca8ba9320/files/3-online-perceptron-2-iterations-bishop.pdf",
+            "accounts/2/subjects/90d491d5-0827-403c-b849-22c9dbbc5dba/groups/bb884b05-d406-4cd2-afc0-0e1ca8ba9320/files/21-Perceptron.pdf",
+            "accounts/2/subjects/90d491d5-0827-403c-b849-22c9dbbc5dba/groups/bb884b05-d406-4cd2-afc0-0e1ca8ba9320/files/notes_sur_les_K-moyennes_-_de_qualit__moyenne.pdf",
+            "accounts/2/subjects/90d491d5-0827-403c-b849-22c9dbbc5dba/groups/bb884b05-d406-4cd2-afc0-0e1ca8ba9320/files/11-2-TAL-3-MLP_word2vec.pdf",
+            "accounts/2/subjects/90d491d5-0827-403c-b849-22c9dbbc5dba/groups/bb884b05-d406-4cd2-afc0-0e1ca8ba9320/files/11-1-K-moyennes.pdf",
+            "accounts/2/subjects/90d491d5-0827-403c-b849-22c9dbbc5dba/groups/bb884b05-d406-4cd2-afc0-0e1ca8ba9320/files/10-TAL1.pdf",
+            "accounts/2/subjects/90d491d5-0827-403c-b849-22c9dbbc5dba/groups/bb884b05-d406-4cd2-afc0-0e1ca8ba9320/files/10-TAL-2--TF-IDF.pdf",
+            "accounts/2/subjects/90d491d5-0827-403c-b849-22c9dbbc5dba/groups/bb884b05-d406-4cd2-afc0-0e1ca8ba9320/files/10-TAL-2--TF-IDF-addendum_sur_les_notations.pdf",
+            "accounts/2/subjects/90d491d5-0827-403c-b849-22c9dbbc5dba/groups/bb884b05-d406-4cd2-afc0-0e1ca8ba9320/files/10-Regression_Lineaire.pdf"
+          ],
+          "images": [],
+          "videos": [],
+          "generated_tex": null,
+          "generated_pdf": null
+        }
+      ],
+      "global_files": [],
+      "global_images": [],
+      "created_at": "2025-11-05T13:33:59.068351Z"
+    }
+  ],
+  "updated_at": "2025-11-07T09:38:01.588742Z"
+}

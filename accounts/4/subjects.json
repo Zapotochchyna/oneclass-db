@@ -1,0 +1,26 @@
+{
+  "subjects": [
+    {
+      "id": "f11914a0-d4da-4ada-ac5b-a2f2d22cdc03",
+      "name": "Analyse Hilbertienne",
+      "content_groups": [
+        {
+          "id": "3f1b0809-1a10-4f4f-9e48-84200fb5b40e",
+          "title": "td1",
+          "notes": [],
+          "files": [
+            "accounts/4/subjects/f11914a0-d4da-4ada-ac5b-a2f2d22cdc03/groups/3f1b0809-1a10-4f4f-9e48-84200fb5b40e/files/TD1-anal-hilbert.pdf"
+          ],
+          "images": [],
+          "videos": [],
+          "generated_tex": "documents/f11914a0-d4da-4ada-ac5b-a2f2d22cdc03-Analyse_Hilbertienne/3f1b0809-1a10-4f4f-9e48-84200fb5b40e-td1/Analyse_Hilbertienne-td1.tex",
+          "generated_pdf": "documents/f11914a0-d4da-4ada-ac5b-a2f2d22cdc03-Analyse_Hilbertienne/3f1b0809-1a10-4f4f-9e48-84200fb5b40e-td1/Analyse_Hilbertienne-td1.pdf"
+        }
+      ],
+      "global_files": [],
+      "global_images": [],
+      "created_at": "2026-01-16T15:45:13.872342Z"
+    }
+  ],
+  "updated_at": "2026-01-16T15:45:35.363551Z"
+}

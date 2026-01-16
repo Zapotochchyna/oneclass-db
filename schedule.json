@@ -1,0 +1,51 @@
+{
+  "days": {
+    "Monday": [],
+    "Tuesday": [
+      {
+        "id": "f3debc6a-e5d9-4385-a048-35128ab106a6",
+        "subject_name": "Integration",
+        "class_type": "Amphi",
+        "classroom": null,
+        "start_time": "8:15",
+        "end_time": "10:15",
+        "notes": null
+      },
+      {
+        "id": "f8e6b8f0-0b0c-46ef-8272-b57bad70473b",
+        "subject_name": "Measure Theory",
+        "class_type": "Amphi",
+        "classroom": null,
+        "start_time": "8:15",
+        "end_time": "10:15",
+        "notes": null
+      },
+      {
+        "id": "d417dac9-ba96-4b2a-aac1-9a9bb6f80863",
+        "subject_name": "Probas",
+        "class_type": "TD",
+        "classroom": null,
+        "start_time": "10:30",
+        "end_time": "12:30",
+        "notes": null
+      }
+    ],
+    "Wednesday": [],
+    "Thursday": [],
+    "Friday": [
+      {
+        "id": "d8710463-a425-4927-905a-4919a0650b43",
+        "subject_name": "Analyse Hilbertienne",
+        "class_type": null,
+        "classroom": null,
+        "start_time": "13:30",
+        "end_time": "15:30",
+        "notes": null
+      }
+    ],
+    "Saturday": [],
+    "Sunday": []
+  },
+  "last_imported_at": null,
+  "source_pdf": null
+}

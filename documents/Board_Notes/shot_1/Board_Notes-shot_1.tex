@@ -1,0 +1,68 @@
+\documentclass{article}
+\usepackage{amssymb,amsmath,amsthm}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{float}
+\usepackage{fancyhdr}
+\usepackage{array}
+\usepackage{listings}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[margin=1in]{geometry}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+\newtheorem{solution}{Solution}
+\newtheorem{example}{Example}
+
+\begin{document}
+\sloppy
+
+\section{Fonctions en escalier}
+
+\begin{definition}
+Une subdivision de l'intervalle $[a,b]$ est une famille finie de points $(a_0, a_1, \dots, a_N)$ telle que $a_0 = a < a_1 < a_2 < \dots < a_N = b$.
+On appelle pas de la subdivision l'écart maximum entre 2 points consécutifs : $h = \max_{j=0, \dots, N-1} (a_{j+1} - a_j)$.
+\end{definition}
+
+\begin{figure}[h!]
+\centering
+
+\includegraphics[width=0.8\textwidth]{subdivision.png}
+\end{figure}
+
+\section{Fonctions caractéristiques de quelques distributions}
+
+\begin{table}[h!]
+\centering
+\caption{Fonctions caractéristiques de quelques distributions}
+\label{tab:char_func}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llllll}
+\hline
+\multicolumn{2}{l}{Distribution} & Paramètre & Sur & Densité / Poids & Fonct. carac. \\
+Nom & Symbole & & & & $\varphi(t)$ \\
+\hline
+Normal & $\mathcal{N}_{\mu,\sigma^2}$ & \begin{tabular}[c]{@{}l@{}}$\mu \in \mathbb{R}$\\ $\sigma^2 > 0$\end{tabular} & $\mathbb{R}$ & $\frac{1}{\sqrt{2\pi}\sigma^2} \exp\left(-\frac{(x-\mu)^2}{2\sigma^2}\right)$ & $e^{i\mu t} e^{-\sigma^2 t^2 / 2}$ \\
+Uniforme & $U_{[0,a]}$ & $a>0$ & $[0, a]$ & $1/a$ & $\frac{e^{iat}-1}{iat}$ \\
+Uniforme & $U_{[-a,a]}$ & $a>0$ & $[-a, a]$ & $1/2a$ & $\frac{\sin(at)}{at}$ \\
+Triangle & $\text{Tri}_a$ & $a>0$ & $[-a, a]$ & $\frac{1}{a}(1-|x|/a)^+$ & $2 \frac{1-\cos(at)}{a^2t^2}$ \\
+N.N. & N.N. & $a>0$ & $\mathbb{R}$ & $\frac{1}{\pi} \frac{1-\cos(ax)}{ax^2}$ & $(1-|t|/a)^+$ \\
+Gamma & $\Gamma_{\theta,r}$ & \begin{tabular}[c]{@{}l@{}}$\theta > 0$\\ $r > 0$\end{tabular} & $[0, \infty)$ & $\frac{\theta^r}{\Gamma(r)}x^{r-1}e^{-\theta x}$ & $(1-it/\theta)^{-r}$ \\
+Exponentielle & $\exp_{\theta}$ & $\theta > 0$ & $[0, \infty)$ & $\theta e^{-\theta x}$ & $\frac{\theta}{\theta-it}$ \\
+Exponentielle bilatérale & $\exp^2_{\theta}$ & $\theta > 0$ & $\mathbb{R}$ & $\frac{\theta}{2}e^{-\theta|x|}$ & $\frac{1}{1+(t/\theta)^2}$ \\
+Cauchy & $\text{Cau}_a$ & $a>0$ & $\mathbb{R}$ & $\frac{1}{a\pi}\frac{1}{1+(x/a)^2}$ & $e^{-a|t|}$ \\
+Binomiale & $b_{n,p}$ & \begin{tabular}[c]{@{}l@{}}$n \in \mathbb{N}$\\ $p \in [0, 1]$\end{tabular} & $\{0, \dots, n\}$ & $\binom{n}{k}p^k(1-p)^{n-k}$ & $((1-p)+pe^{it})^n$ \\
+Binomiale négative & $b_{r,p}$ & \begin{tabular}[c]{@{}l@{}}$r > 0$\\ $p \in [0, 1]$\end{tabular} & $\mathbb{N}_0$ & $\binom{-r}{k}p^k(1-p)^k$ & $\left(\frac{p}{1-(1-p)e^{it}}\right)^r$ \\
+Poisson & $\text{Poi}_{\lambda}$ & $\lambda > 0$ & $\mathbb{N}_0$ & $e^{-\lambda}\frac{\lambda^k}{k!}$ & $\exp(\lambda(e^{it}-1))$ \\
+\hline
+\end{tabular}
+}
+\end{table}
+
+\end{document}

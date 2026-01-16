@@ -1,0 +1,131 @@
+\documentclass{article}
+\usepackage{amssymb,amsmath,amsthm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{float}
+\usepackage{fancyhdr}
+\usepackage{array}
+\usepackage{listings}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[margin=1in]{geometry}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+\newtheorem{solution}{Solution}
+\newtheorem{example}{Example}
+\newtheorem{exercise}{Exercise}
+
+\begin{document}
+\sloppy
+
+\section*{Analyse Hilbertienne - TD 1}
+
+\begin{exercise}
+Soit $(\mathbb{R}[X], \langle \cdot, \cdot \rangle)$ un espace muni d'un produit scalaire et $\|\cdot\|$ la norme associée. On considère le procédé de Gram-Schmidt appliqué à la base canonique $(X^k)_{k \in \mathbb{N}}$.
+
+a) On définit :
+\[ P_0 = \frac{X^0}{\|X^0\|} \]
+\[ \tilde{P}_k = X^k - \sum_{j=0}^{k-1} \langle P_j, X^k \rangle P_j \]
+\[ P_k = \frac{\tilde{P}_k}{\|\tilde{P}_k\|} \]
+
+Montrer que pour tout $k$, $\text{deg}(P_k) = k$. Montrer également que si $\text{deg}(Q) < k$, alors $\langle Q, P_k \rangle = 0$.
+
+\begin{solution}
+Pour tout $k$, $P_k$ s'écrit comme une combinaison linéaire de la famille $\{X^0, \dots, X^k\}$. Puisque la famille des monômes $(X^j)_{j \in \{0, \dots, k\}}$ est libre (c'est une base de $\mathbb{R}_k[X]$), le coefficient devant $X^k$ dans $P_k$ est non nul. Donc on a bien que $\text{deg}(P_k) = k$.
+
+Si $\text{deg}(Q) < k$, montrons que $\langle Q, P_k \rangle = 0$. Par construction, $P_k$ est orthogonal au sous-espace engendré par les vecteurs précédents : $P_k \perp \text{Vect}\{P_0, \dots, P_{k-1}\}$. Comme $\text{deg}(Q) < k$, alors $Q$ s'écrit comme une combinaison linéaire des $(P_0, \dots, P_{k-1})$ car cette famille est une base de $\mathbb{R}_{k-1}[X]$. Donc on a bien $\langle Q, P_k \rangle = 0$ car $Q \in \text{Vect}(P_0, \dots, P_{k-1})$.
+\end{solution}
+
+b) Soit $Q_n = \sum_{k=0}^n 2^{-k} P_k$. On suppose $n > m$ et on calcule $\|Q_n - Q_m\|^2$. Montrer que $(Q_n)_{n \in \mathbb{N}}$ est une suite de Cauchy dans $(\mathbb{R}[X], \|\cdot\|)$.
+
+\begin{solution}
+On a :
+\[ \|Q_n - Q_m\|^2 = \left\| \sum_{k=m+1}^n 2^{-k} P_k \right\|^2 \]
+Par le théorème de Pythagore (car les $P_k$ sont orthonormés) :
+\[ \|Q_n - Q_m\|^2 = \sum_{k=m+1}^n |2^{-k}|^2 \|P_k\|^2 \]
+Comme $\|P_k\| = 1$, on a :
+\[ \|Q_n - Q_m\|^2 = \sum_{k=m+1}^n \left(\frac{1}{4}\right)^k \le \sum_{k=m+1}^{+\infty} \left(\frac{1}{4}\right)^k \]
+La série $\sum (\frac{1}{4})^k$ converge, donc la suite des restes tend vers 0. Ainsi :
+\[ \forall \varepsilon > 0, \exists N \in \mathbb{N}, \forall n > m \ge N, \|Q_n - Q_m\| < \varepsilon \]
+Ainsi, la suite $(Q_n)_{n \in \mathbb{N}}$ est bien une suite de Cauchy dans $(\mathbb{R}[X], \|\cdot\|)$.
+\end{solution}
+
+c) On suppose que $Q_n \xrightarrow[n \to \infty]{} Q \in \mathbb{R}[X]$. Montrer que cela mène à une contradiction et conclure sur la complétude de l'espace.
+
+\begin{solution}
+On veut montrer que $\lim_{n \to \infty} \langle Q_n, P_k \rangle = \langle Q, P_k \rangle$.
+Soit $k \in \mathbb{N}$ fixé. On a $\langle Q_n, P_k \rangle - \langle Q, P_k \rangle = \langle Q_n - Q, P_k \rangle$.
+On sait que $\lim_{n \to \infty} \|Q_n - Q\| = 0$. Par l'inégalité de Cauchy-Schwarz :
+\[ |\langle Q_n, P_k \rangle - \langle Q, P_k \rangle| \le \|Q_n - Q\| \|P_k\| = \|Q_n - Q\| \xrightarrow[n \to \infty]{} 0 \]
+Donc on a bien $\lim_{n \to \infty} \langle Q_n, P_k \rangle = \langle Q, P_k \rangle$.
+
+Pour $n \ge k$, on a $\langle Q_n, P_k \rangle = \langle \sum_{j=0}^n 2^{-j} P_j, P_k \rangle$. Comme les $(P_k)$ sont orthonormés, on a $\langle P_j, P_k \rangle = \delta_{jk}$.
+Ainsi, $\langle Q_n, P_k \rangle = 2^{-k}$.
+D'où $\lim_{n \to \infty} \langle Q_n, P_k \rangle = \langle Q, P_k \rangle = 2^{-k}$.
+
+Soit $R = \text{deg}(Q)$. Pour tout $k > R$, on a $\langle Q, P_k \rangle = 0$ d'après la question (a).
+Or, on vient de voir que $\langle Q, P_k \rangle = 2^{-k}$. Il n'existe pas de $k \in \mathbb{N}$ tel que $2^{-k} = 0$.
+Donc l'espace $(\mathbb{R}[X], \|\cdot\|)$ contient des suites de Cauchy qui ne convergent pas dans lui-même.
+C'est-à-dire qu'il n'est pas complet ; ce n'est donc pas un espace de Hilbert.
+\end{solution}
+\end{exercise}
+
+\newpage
+
+\begin{exercise}
+Soit $J \subset \mathbb{R}$ un intervalle borné, et $w : J \to \mathbb{R}$ une fonction mesurable telle que $w(t) \ge 1$ pour presque tout $t \in J$. On définit l'espace :
+\[ L^2_{\mathbb{R}}(J, w) = \left\{ f : J \to \mathbb{R} \text{ mesurable } \mid \left( \int_J |f(t)|^2 w(t) d\lambda(t) \right)^{1/2} < +\infty \right\} \]
+
+1. Montrons que $L^2_{\mathbb{R}}(J, w) \subset L^2_{\mathbb{R}}(J)$.
+
+\begin{solution}
+Soit $f \in L^2_{\mathbb{R}}(J, w)$. Alors :
+\[ \left( \int_J |f(t)|^2 d\lambda(t) \right)^{1/2} \le \left( \int_J |f(t)|^2 \underbrace{w(t)}_{\ge 1} d\lambda(t) \right)^{1/2} < +\infty \quad (*) \]
+Donc $f \in L^2_{\mathbb{R}}(J)$.
+
+Montrons que c'est un espace vectoriel. Soient $f, g \in L^2_{\mathbb{R}}(J, w)$ et $\lambda \in \mathbb{R}$. $f + \lambda g$ est mesurable car $f$ et $g$ le sont.
+\begin{align*}
+\int_J |f + \lambda g|^2 w(t) d\lambda(t) &\le \int_J (|f|^2 + |\lambda|^2 |g|^2 + 2 |\lambda| |g| |f|) w d\lambda \\
+&= \underbrace{\int_J |f|^2 w d\lambda}_{<+\infty} + |\lambda|^2 \underbrace{\int_J |g|^2 w d\lambda}_{<+\infty} + 2|\lambda| \int_J |f| |g| w d\lambda
+\end{align*}
+La dernière intégrale est $\int_J |f| w^{1/2} \cdot |g| w^{1/2} d\lambda$.
+Par l'inégalité de Cauchy-Schwarz dans $L^2_{\mathbb{R}}(J)$ :
+\[ \int_J |f| w^{1/2} |g| w^{1/2} d\lambda \le \left( \int_J |f|^2 w d\lambda \right)^{1/2} \cdot \left( \int_J |g|^2 w d\lambda \right)^{1/2} \quad (**) \]
+Cette quantité est finie par hypothèse sur $f$ et $g$. Donc $(f + \lambda g) \in L^2_{\mathbb{R}}(J, w)$.
+De plus, par $(*)$, on a $\|f\|_2 \le \|f\|_w$.
+\end{solution}
+
+2. Soient $f, g \in L^2_{\mathbb{R}}(J, w)$. On définit $\langle f, g \rangle_w = \int_J f(t)g(t)w(t) dt$.
+
+\begin{solution}
+En module, on a $\int_J |f| |g| w dt$. Par $(**)$, ceci est inférieur à $\|f\|_w \|g\|_w$ par Cauchy-Schwarz.
+Le produit scalaire $\langle \cdot, \cdot \rangle_w$ est bien défini. Montrons que c'est un produit scalaire (P.S.) :
+\begin{itemize}
+    \item Linéarité à gauche : OK.
+    \item Symétrie : OK.
+    \item Définie positive : OK car $w \ge 1 > 0$.
+\end{itemize}
+\end{solution}
+
+3. Montrons que $L^2_{\mathbb{R}}(J, w)$ est complet pour $\|\cdot\|_w$.
+
+\begin{solution}
+Soit $(f_n)_{n \in \mathbb{N}}$ une suite de Cauchy dans $L^2_{\mathbb{R}}(J, w)$.
+\[ \forall \varepsilon > 0, \exists N \in \mathbb{N}, \forall p, q \ge N, \|f_p - f_q\|_w \le \varepsilon \]
+i.e. $\int_J |f_p(t) - f_q(t)|^2 w(t) d\lambda(t) \le \varepsilon^2$.
+On a $\int_J |f_p(t)w(t)^{1/2} - f_q(t)w(t)^{1/2}|^2 d\lambda(t) \le \varepsilon^2$, donc la suite $(f_n w^{1/2})$ est de Cauchy dans $L^2_{\mathbb{R}}(J)$.
+Vu que $L^2_{\mathbb{R}}(J)$ est complet, cette suite converge vers une fonction $g \in L^2_{\mathbb{R}}(J)$.
+
+Montrons que $f_n$ converge vers $\frac{g}{w^{1/2}}$ dans $(L^2_{\mathbb{R}}(J, w), \|\cdot\|_w)$.
+On vérifie que $\frac{g}{w^{1/2}} \in L^2_{\mathbb{R}}(J, w)$ car $\int_J |\frac{g}{w^{1/2}}|^2 w = \int_J |g|^2 < +\infty$.
+\end{solution}
+\end{exercise}
+
+\end{document}

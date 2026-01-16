@@ -1,0 +1,205 @@
+\documentclass{article}
+\usepackage{amssymb,amsmath,amsthm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{float}
+\usepackage{fancyhdr}
+\usepackage{array}
+\usepackage{listings}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[margin=1in]{geometry}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+\newtheorem{solution}{Solution}
+\newtheorem{example}{Example}
+
+\begin{document}
+\sloppy
+
+\section*{Exercice 1}
+\begin{solution}
+\begin{enumerate}
+    \item Soit $t \ge 0$ et $\alpha > 0$.
+    \begin{align*}
+        E[|X|^\alpha] &= \int_{\Omega} |X|^\alpha dP \\
+        &= \int_{\{|X| \ge t\}} |X|^\alpha dP + \int_{\{|X| < t\}} |X|^\alpha dP \\
+        &\ge \int_{\{|X| \ge t\}} |X|^\alpha dP \\
+        &\ge \int_{\{|X| \ge t\}} t^\alpha dP \\
+        &= t^\alpha P(|X| \ge t)
+    \end{align*}
+    On en déduit l'inégalité de Markov :
+    \[
+        t^\alpha P(|X| \ge t) \le E[|X|^\alpha] \Leftrightarrow P(|X| \ge t) \le \frac{1}{t^\alpha} E[|X|^\alpha]
+    \]
+    
+    \item Soit $\lambda > 0$. L'application $x \mapsto e^{\lambda x}$ est croissante et positive.
+    \[
+        P(X \ge t) = P(\lambda X \ge \lambda t) = P(e^{\lambda X} \ge e^{\lambda t})
+    \]
+    En appliquant l'inégalité de Markov à la variable aléatoire $Y = e^{\lambda X}$ (avec $\alpha=1$) et à la valeur $e^{\lambda t}$, on obtient :
+    \[
+        P(e^{\lambda X} \ge e^{\lambda t}) \le \frac{E[e^{\lambda X}]}{e^{\lambda t}} = e^{-\lambda t} E[e^{\lambda X}]
+    \]
+    Cette borne est connue sous le nom de borne de Chernoff. On peut la réécrire :
+    \[
+        e^{-\lambda t} E[e^{\lambda X}] = e^{-\lambda t} e^{\ln(E[e^{\lambda X}])} = e^{-\lambda t + \ln(E[e^{\lambda X}])}
+    \]
+
+    \item Soient $X_1, \dots, X_n$ des variables aléatoires indépendantes et identiquement distribuées (i.i.d.).
+    Pour tout $\lambda > 0$,
+    \begin{align*}
+        P\left(\frac{X_1 + \dots + X_n}{n} \ge t\right) &= P(X_1 + \dots + X_n \ge nt) \\
+        &= P(e^{\lambda(X_1 + \dots + X_n)} \ge e^{\lambda nt}) \\
+        &\le \frac{E[e^{\lambda(X_1 + \dots + X_n)}]}{e^{\lambda nt}} \quad (\text{d'après la borne de Chernoff}) \\
+        &= e^{-\lambda nt} E[e^{\lambda X_1} \dots e^{\lambda X_n}] \\
+        &= e^{-\lambda nt} E[e^{\lambda X_1}] \dots E[e^{\lambda X_n}] \quad (\text{par indépendance}) \\
+        &= e^{-\lambda nt} (E[e^{\lambda X_1}])^n \quad (\text{car identiquement distribuées}) \\
+        &= \exp(-\lambda nt + n \ln(E[e^{\lambda X_1}])) \\
+        &= \exp(-n(\lambda t - \ln(E[e^{\lambda X_1}])))
+    \end{align*}
+    Cette inégalité étant vraie pour tout $\lambda \ge 0$, on peut prendre la borne inférieure sur $\lambda$ pour obtenir la meilleure borne possible :
+    \[
+        P\left(\frac{X_1 + \dots + X_n}{n} \ge t\right) \le \exp\left(-n \sup_{\lambda \ge 0} (\lambda t - \ln(E[e^{\lambda X_1}]))\right)
+    \]
+\end{enumerate}
+\end{solution}
+
+\section*{Exercice 2}
+\begin{solution}
+Soit $g: \mathbb{R} \to \mathbb{R}$ une fonction continue bornée. On cherche à caractériser la loi de $X+Y$. Par la méthode de la fonction muette :
+\[
+    E[g(X+Y)] = \int_{\Omega} g(X(\omega)+Y(\omega)) dP(\omega)
+\]
+Par la formule de transfert, si $P_{(X,Y)}$ est la loi du couple $(X,Y)$ :
+\[
+    E[g(X+Y)] = \int_{\mathbb{R}^2} g(x+y) dP_{(X,Y)}(x,y)
+\]
+Si $X$ et $Y$ sont indépendantes et à densité, de densités respectives $f_X$ et $f_Y$, alors le couple $(X,Y)$ a pour densité $f_{(X,Y)}(x,y) = f_X(x) f_Y(y)$.
+\begin{align*}
+    E[g(X+Y)] &= \int_{\mathbb{R}^2} g(x+y) f_X(x) f_Y(y) dx dy \\
+    &\text{Par Fubini :} \\
+    &= \int_{\mathbb{R}} \left( \int_{\mathbb{R}} g(x+y) f_X(x) dx \right) f_Y(y) dy \\
+    &\text{Changement de variable } z = x+y \Rightarrow x=z-y, dx=dz \text{ dans l'intégrale interne :} \\
+    &= \int_{\mathbb{R}} \left( \int_{\mathbb{R}} g(z) f_X(z-y) dz \right) f_Y(y) dy \\
+    &= \int_{\mathbb{R}} g(z) \left( \int_{\mathbb{R}} f_X(z-y) f_Y(y) dy \right) dz
+\end{align*}
+L'expression dans la parenthèse est le produit de convolution des densités $f_X$ et $f_Y$, noté $(f_X * f_Y)(z)$.
+On a donc montré que
+\[
+    \int_{\mathbb{R}} g(z) dP_{X+Y}(z) = \int_{\mathbb{R}} g(z) (f_X * f_Y)(z) dz
+\]
+ce qui prouve que $X+Y$ est une variable aléatoire à densité, et sa densité est $f_{X+Y} = f_X * f_Y$.
+
+Ici, on a $X \sim \mathcal{C}(a)$ et $Y \sim \mathcal{C}(b)$ indépendantes. La densité d'une loi de Cauchy $\mathcal{C}(p)$ est $f(x) = \frac{p}{\pi(p^2+x^2)}$.
+Une propriété de la loi de Cauchy est que la somme de deux variables de Cauchy indépendantes est une variable de Cauchy : $X+Y \sim \mathcal{C}(a+b)$. La densité de $X+Y$ est donc
+\[
+f_{X+Y}(x) = \frac{a+b}{\pi((a+b)^2+x^2)}
+\]
+
+\begin{enumerate}
+    \item Soient $X_1, \dots, X_n$ des v.a. i.i.d. de loi $\mathcal{C}(a)$. Montrons par récurrence que $S_n = X_1 + \dots + X_n \sim \mathcal{C}(na)$.
+    \begin{itemize}
+        \item \textbf{Initialisation :} Pour $n=1$, $S_1 = X_1 \sim \mathcal{C}(a)$, ce qui est vrai.
+        \item \textbf{Hérédité :} Supposons que $S_n \sim \mathcal{C}(na)$ pour un $n \ge 1$.
+        Alors $S_{n+1} = S_n + X_{n+1}$. $S_n$ et $X_{n+1}$ sont indépendantes, avec $S_n \sim \mathcal{C}(na)$ et $X_{n+1} \sim \mathcal{C}(a)$.
+        D'après la propriété de stabilité, $S_{n+1} \sim \mathcal{C}(na+a) = \mathcal{C}((n+1)a)$.
+    \end{itemize}
+    La propriété est donc vraie pour tout $n \ge 1$.
+    
+    Cherchons maintenant la loi de $\bar{X}_n = \frac{S_n}{n}$. Soit $f_{S_n}$ la densité de $S_n$. La densité de $\bar{X}_n$ est donnée par $f_{\bar{X}_n}(y) = n f_{S_n}(ny)$.
+    \[
+        f_{S_n}(x) = \frac{na}{\pi((na)^2 + x^2)}
+    \]
+    Donc,
+    \[
+        f_{\bar{X}_n}(y) = n \frac{na}{\pi((na)^2 + (ny)^2)} = \frac{n^2 a}{\pi(n^2 a^2 + n^2 y^2)} = \frac{n^2 a}{n^2 \pi(a^2 + y^2)} = \frac{a}{\pi(a^2 + y^2)}
+    \]
+    Conclusion : $\frac{X_1 + \dots + X_n}{n} \sim \mathcal{C}(a)$.
+    
+    \item La loi de $\bar{X}_n$ est la loi de Cauchy $\mathcal{C}(a)$, qui ne dépend pas de $n$.
+    Pour montrer qu'elle ne converge pas en probabilité vers une constante $C$, il faut vérifier si $P(|\bar{X}_n - C| \ge \epsilon) \to 0$ pour tout $\epsilon > 0$.
+    \[
+        P(|\bar{X}_n - C| \ge \epsilon) = \int_{|y-C| \ge \epsilon} \frac{a}{\pi(a^2 + y^2)} dy
+    \]
+    Cette intégrale est une constante strictement positive (car la densité de Cauchy est non nulle sur tout $\mathbb{R}$), et elle ne dépend pas de $n$. Elle ne tend donc pas vers 0 lorsque $n \to \infty$.
+    Par conséquent, $\bar{X}_n$ ne converge pas en probabilité vers une constante.
+    
+    \item Il n'y a pas de contradiction avec la Loi des Grands Nombres (LGN), car l'une de ses hypothèses n'est pas vérifiée. La LGN forte (de Kolmogorov) requiert que les variables soient i.i.d. et que $E[|X_1|] < \infty$.
+    Calculons l'espérance de $|X_1|$ pour $X_1 \sim \mathcal{C}(a)$ :
+    \begin{align*}
+        E[|X_1|] &= \int_{-\infty}^{\infty} |x| f_{X_1}(x) dx = \int_{-\infty}^{\infty} |x| \frac{a}{\pi(a^2+x^2)} dx \\
+        &= \frac{2a}{\pi} \int_{0}^{\infty} \frac{x}{a^2+x^2} dx \\
+        &= \frac{a}{\pi} \left[ \ln(a^2+x^2) \right]_0^\infty \\
+        &= \lim_{A \to \infty} \frac{a}{\pi} (\ln(a^2+A^2) - \ln(a^2)) = +\infty
+    \end{align*}
+    L'espérance de $|X_1|$ étant infinie, la LGN ne s'applique pas.
+\end{enumerate}
+\end{solution}
+
+\section*{Exercice 3}
+\begin{solution}
+\begin{enumerate}
+    \item Par définition, pour tout $n \ge 1$, on pose $X_n = S_n - S_{n-1}$ (avec $S_0 = 0$).
+
+    \item Soit $\omega \in \Omega$ tel que la suite $(\frac{S_n(\omega)}{n})_{n \ge 1}$ converge vers une limite $\ell(\omega)$.
+    On a :
+    \begin{align*}
+        \frac{X_n(\omega)}{n} &= \frac{S_n(\omega) - S_{n-1}(\omega)}{n} \\
+        &= \frac{S_n(\omega)}{n} - \frac{S_{n-1}(\omega)}{n} \\
+        &= \frac{S_n(\omega)}{n} - \frac{n-1}{n} \frac{S_{n-1}(\omega)}{n-1}
+    \end{align*}
+    Quand $n \to \infty$, on a $\frac{S_n(\omega)}{n} \to \ell(\omega)$, $\frac{n-1}{n} \to 1$, et $\frac{S_{n-1}(\omega)}{n-1} \to \ell(\omega)$.
+    Par les opérations sur les limites, on en déduit que :
+    \[
+        \lim_{n \to \infty} \frac{X_n(\omega)}{n} = \ell(\omega) - 1 \cdot \ell(\omega) = 0
+    \]
+    
+    \item Si $P(\frac{S_n}{n} \text{ converge}) > 0$.
+    D'après la question précédente, l'événement $\{\frac{S_n}{n} \text{ converge}\}$ est inclus dans l'événement $\{\frac{X_n}{n} \to 0\}$.
+    \[
+        \left\{ \omega \in \Omega \mid \frac{S_n(\omega)}{n} \text{ converge} \right\} \subseteq \left\{ \omega \in \Omega \mid \frac{X_n(\omega)}{n} \to 0 \right\}
+    \]
+    Par croissance de la probabilité, $P(\frac{X_n}{n} \to 0) \ge P(\frac{S_n}{n} \text{ converge}) > 0$.
+    
+    L'événement $\{|\frac{X_n}{n}| > \epsilon \text{ i.s.}\}$ (infiniment souvent) implique que la suite $\frac{X_n}{n}$ ne tend pas vers 0.
+    \[
+        \left\{ \left|\frac{X_n}{n}\right| > \epsilon \text{ i.s.} \right\} \subseteq \left\{ \frac{X_n}{n} \not\to 0 \right\}
+    \]
+    Donc, $P\left(\left|\frac{X_n}{n}\right| > \epsilon \text{ i.s.}\right) \le P\left(\frac{X_n}{n} \not\to 0\right) = 1 - P\left(\frac{X_n}{n} \to 0\right)$.
+    Puisque $P(\frac{X_n}{n} \to 0) > 0$, on a $1 - P(\frac{X_n}{n} \to 0) < 1$.
+    Ainsi, $P\left(\left|\frac{X_n}{n}\right| > \epsilon \text{ i.s.}\right) < 1$.
+    
+    \item \textbf{Question :} Peut-on avoir la LGN (Loi des Grands Nombres) si $E[|X_1|] = \infty$ ?
+    
+    \textbf{Réponse :} Non. Si les $X_n$ sont i.i.d. et que $E[|X_1|] = \infty$, alors la LGN forte ne s'applique pas, c'est-à-dire que $P(\frac{S_n}{n} \text{ converge}) = 0$.
+    
+    Pour le montrer, il suffit de prouver que si $E[|X_1|]=\infty$, alors $P(\frac{X_n}{n} \to 0)=0$.
+    On sait que pour une v.a. positive $Y$, $E[Y] = \int_0^\infty P(Y \ge t) dt$.
+    L'intégrale $\int_0^\infty P(|X_1| \ge t) dt$ et la série $\sum_{n=1}^\infty P(|X_1| \ge n)$ sont de même nature.
+    Donc $E[|X_1|] < \infty \iff \sum_{n=1}^\infty P(|X_1| \ge n) < \infty$.
+    
+    Ici, $E[|X_1|] = \infty$, donc $\sum_{n=1}^\infty P(|X_1| \ge n) = \infty$.
+    Soit $\epsilon > 0$. La série $\sum_{n=1}^\infty P(|X_1| \ge n\epsilon)$ diverge également.
+    
+    Posons les événements $A_n = \{|X_n| \ge n\epsilon\}$. Comme les $X_n$ sont i.i.d., les événements $A_n$ sont indépendants.
+    De plus, $\sum_{n=1}^\infty P(A_n) = \sum_{n=1}^\infty P(|X_n| \ge n\epsilon) = \sum_{n=1}^\infty P(|X_1| \ge n\epsilon) = \infty$.
+    
+    D'après le second lemme de Borel-Cantelli, $P(\limsup A_n) = 1$.
+    $\limsup A_n$ est l'événement $\{A_n \text{ se réalise i.s.}\}$, c'est-à-dire $P(|X_n| \ge n\epsilon \text{ i.s.}) = 1$, ou encore $P\left(\left|\frac{X_n}{n}\right| \ge \epsilon \text{ i.s.}\right) = 1$.
+    
+    Si cet événement a une probabilité de 1, cela signifie que presque sûrement, la suite $\frac{X_n}{n}$ ne tend pas vers 0. Donc $P(\frac{X_n}{n} \to 0) = 0$.
+    
+    D'après la question 2, si $\frac{S_n}{n}$ convergeait sur un ensemble de probabilité non nulle, alors $\frac{X_n}{n}$ tendrait vers 0 sur ce même ensemble. Mais comme $P(\frac{X_n}{n} \to 0)=0$, on doit avoir $P(\frac{S_n}{n} \text{ converge})=0$. La LGN forte ne s'applique donc pas.
+    
+\end{enumerate}
+\end{solution}
+
+\end{document}

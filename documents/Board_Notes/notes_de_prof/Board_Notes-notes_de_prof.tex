@@ -1,0 +1,519 @@
+\documentclass{article}
+\usepackage{amssymb,amsmath,amsthm}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{float}
+\usepackage{fancyhdr}
+\usepackage{array}
+\usepackage{listings}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[margin=1in]{geometry}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+\newtheorem{solution}{Solution}
+\newtheorem{example}{Example}
+
+\begin{document}
+\sloppy
+
+\section*{Plan du cours}
+
+\begin{itemize}
+    \item[I] Intégrale de Riemann \hfill 6h
+    \item[II] Parties mesurables de $\mathbb{R}$ \hfill 6h
+    \item[III] Intégrale de Lebesgue sur $\mathbb{R}$ \hfill 4h
+    \item[IV] Intégrale de Lebesgue sur $\mathbb{R}^n$. \hfill 4h
+    \item[V] Espaces $L^p$ \hfill 2h
+    \item[VI] Fourier $L^1, L^2$ \hfill 2h
+\end{itemize}
+
+12 séances de 2h \\
+12 séances de TD de 2h.
+
+\section*{Introduction}
+Mesure et intégration (MDD302).
+
+On veut mesurer les parties du plan, par exemple à des fins de comparaison. Après quelques instants de réflexion, on dira :
+\begin{itemize}
+    \item Je sais mesurer l'aire d'un rectangle : $l \times L$, et puis celle des parties du plan qui peuvent se ramener à un nombre fini de rectangles par découpage. Il y a aussi le disque, avec une formule toute faite $\pi R^2$.
+\end{itemize}
+
+La théorie de la mesure, mise au point par Henri Lebesgue au début du XXème siècle, permet de donner un sens à la notion de mesure d'une partie presque quelconque d'un espace mesuré. Il y a néanmoins quelques difficultés théoriques : il est impossible que toutes les parties d'un ensemble soient mesurables, et on touche forcément les fondements logiques des mathématiques. On ne s'appesantira pas sur ces aspects délicats dans ce cours.
+
+Bien sûr, vous connaissez l'intégrale de Riemann. Elle permet de donner un sens aux parties de $\mathbb{R}$ ($\mathbb{R}^n$) dont le bord est continu, ou continu par morceaux. Dans un premier chapitre on passe en revue la construction proposée par Riemann, et on percevra assez vite ses limitations.
+
+On introduit au ch. 2 le vocabulaire et quelques modes de raisonnement de la théorie de la mesure. Au chapitre 3 on verra comment l'utiliser pour intégrer des fonctions très loin d'être continues. On se contentera de travailler sur $\mathbb{R}$, ce qui devrait rendre l'appropriation par le lecteur moins difficile.
+
+Le reste du cours consistera en une exploration de différents domaines des mathématiques où la mesure de Lebesgue joue un rôle essentiel : analyse fonctionnelle avec les espaces $L^p$, analyse harmonique avec la transformée de Fourier.
+
+\section{Intégrale de Riemann}
+
+\subsection{Intégrale des fonctions en escalier}
+
+Dans tout ce chapitre, on considère des fonctions $f: \mathbb{R} \to \mathbb{R}$, dont le domaine de définition contient un intervalle $[a, b]$ avec $-\infty < a < b < +\infty$.
+
+\subsubsection{Fonctions en escalier}
+
+\begin{definition}
+Une subdivision de l'intervalle $[a, b]$ est une famille finie de points $(a_0, a_1, \dots, a_N)$ telle que $a = a_0 < a_1 < a_2 < \dots < a_N = b$.
+On appelle pas de la subdivision l'écart maximum entre 2 points consécutifs : $h = \max_{j=0, \dots, N-1} (a_{j+1} - a_j)$.
+\end{definition}
+
+\begin{center}
+    \begin{tabular}{ccccccccccc}
+    \multicolumn{11}{c}{$\longleftrightarrow h$} \\
+    \hline
+    $a=a_0$ & & $a_1$ & $a_2$ & $a_3$ & $a_4$ & $\dots$ & $a_{N-1}$ & & $a_N=b$ \\
+    \end{tabular}
+\end{center}
+
+Pour $N \in \mathbb{N}^*$ fixé, on appelle subdivision régulière à $N+1$ points la subdivision $\sigma(a, b, N) = (a_0=a, a_1=a+\frac{b-a}{N}, \dots, a_j=a+j\frac{b-a}{N}, \dots, a_N=b)$.
+
+Si $\sigma = (a_0, a_1, \dots, a_N)$ est une subdivision de $[a,b]$, les $N$ intervalles $I_j = [a_j, a_{j+1}[$, $j=0, \dots, N-1$, forment une partition de $[a,b]$:
+\[ [a,b] = \bigcup_{j=0}^{N-1} I_j, \text{ avec } I_j \cap I_k = \emptyset \text{ si } j \neq k. \]
+
+\begin{definition}
+On dit qu'une fonction $f:[a,b] \to \mathbb{R}$ est en escalier lorsqu'il existe une subdivision $\sigma=(a_0, \dots, a_N)$ de $[a,b]$ telle que $f|_{]a_j, a_{j+1}[}$ est constante pour tout $j$. Notant $c_j$ la valeur de $f$ prise sur $I_j$, la fonction $f:[a,b] \to \mathbb{R}$ peut s'écrire
+\[ (*) \quad f(x) = \begin{cases}
+    \sum_{j=0}^{N-1} c_j \mathbb{1}_{[a_j, a_{j+1}[}(x) & \text{pour } x \in [a, b[ \\
+    f(b) & x=b
+\end{cases} \]
+où $\mathbb{1}_A(x) = \begin{cases} 1 & \text{si } x \in A \\ 0 & \text{si } x \notin A \end{cases}$ est la fonction indicatrice de l'ensemble A.
+\end{definition}
+
+Réciproquement, il est clair que si $\sigma$ et les $c_j$ sont donnés, la fonction définie par $(*)$ est une fonction en escalier sur $[a,b]$.
+
+Une fonction en escalier peut être discontinue à droite en les $a_j$ pour $j=1, \dots, N-1$. En fait on verra que pour ce qui concerne leur intégrale, la valeur de $f$ en les $a_j$ n'a pas d'importance.
+
+Enfin pour une fonction en escalier donnée, il y a de nombreuses subdivisions distinctes pour lesquelles $f$ s'écrit sous la forme $(*)$. On notera que si $f$ est discontinue en $x_0 \in ]a,b[$, alors $x_0$ doit appartenir à toutes ces subdivisions.
+
+\textbf{Question}: Si $f$ est une fonction en escalier continue, que pouvez-vous en dire?
+
+\begin{proposition}
+Une application $f:[a,b] \to \mathbb{R}$ est en escalier si et seulement si:
+\begin{enumerate}[i)]
+    \item Elle prend un nombre fini de valeurs.
+    \item Pour tout $c \in \mathbb{R}$, $f^{-1}(c)$ est ou bien vide, ou bien une réunion finie d'intervalles bornés fermés à gauche inclus dans $[a,b]$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Si (i) et (ii) sont vraies. Je note $c_1, \dots, c_{n-1}$ les valeurs prises par $f$, et $A_j = f^{-1}(c_j)$. $A_j$ est une réunion finie d'intervalles.
+$A_j = [\alpha_{j,1}, \beta_{j,1}[ \cup [\alpha_{j,2}, \beta_{j,2}[ \cup \dots \cup [\alpha_{j,m_j}, \beta_{j,m_j}]$.
+Je note $\sigma=(x_0, \dots, x_M)$ la subdivision de $[a,b]$ obtenue en prenant tous les $\alpha_{j,m}$ et tous les $\beta_{j,m}$, et en les ordonnants dans l'ordre strictement croissant. Il s'agit de montrer que $f$ est constante sur tous les $I_k = [x_k, x_{k+1}[$. Or dans $]x_k, x_{k+1}[$ il n'y a aucune extrémité des $A_j$ donc $f$ est constante sur $]x_k, x_{k+1}[$, et comme elle est continue à droite en $x_k$, elle est constante sur $I_k$.
+\end{proof}
+La réciproque est immédiate.
+
+\begin{proposition}
+Soit $f, g: [a,b] \to \mathbb{R}$ deux fonctions en escalier. Soit $\lambda, \mu \in \mathbb{R}$.
+Alors les fonctions $\lambda f + \mu g$, $fg$ et $|f|$ sont en escalier.
+\end{proposition}
+
+\begin{proof}
+Utiliser la caractérisation précédente. Par exemple les valeurs prises par $\lambda f + \mu g$ sont les $\lambda c_i + \mu d_k$, $i, k$ et $f^{-1}(\lambda c_i + \mu d_k) = \bigcup \{I_i' \cap I_k'', c_i \text{ cste} + d_k \text{ cste}\}$.
+
+Autre preuve: $\sigma_f = (x_0, \dots, x_M)$, $\sigma_g = (y_0, \dots, y_n)$. $\tilde{\sigma} = (x_0, \dots, x_M) \cup (y_0, \dots, y_n)$ et on ordonne l'ensemble $\tilde{\sigma} = \sigma_f \cup \sigma_g$ par ordre croissant. On obtient $\sigma=(z_0, \dots, z_p)$.
+Sur $]z_j, z_{j+1}[$ $f$ et $g$ sont constantes: si $z_j=x_k$, ou bien $z_{j+1}=x_{k+1}$, ou bien $z_j=y_l$. Premier cas $f$ est cste et $[z_j, z_{j+1}[ \subset [y_l, y_{l+1}[$. 2ème cas $y_k \leq x_k$, donc $f$ est cste et $z_j=x_k \geq y_{l-1}$ donc $g$ est cste.
+Donc $\lambda f + \mu g$ est constante sur chaque $[z_j, z_{j+1}[$.
+\end{proof}
+
+On note $\mathcal{E}([a,b], \mathbb{R}) = \mathcal{E}([a,b])$ l'espace vectoriel des fonctions en escalier sur $[a,b]$.
+
+\begin{proposition}
+L'application $N_\infty: \mathcal{E} \to \mathbb{R}^+$ définie par
+\[ N_\infty(f) = \sup_{x \in [a,b]} |f(x)| \]
+est une norme sur $\mathcal{E}$, qu'on appelle norme (de la convergence) uniforme.
+Cela fait de $\mathcal{E}$ un espace vectoriel normé, sous-espace de l'espace vectoriel normé $(\mathcal{B}([a,b]), N_\infty)$ des fonctions bornées sur $[a,b]$. Ce dernier est complet, donc $\mathcal{E}$ aussi on y reviendra.
+\end{proposition}
+
+\subsubsection{Intégrale de Riemann des fonctions en escalier}
+
+\begin{proposition}
+Soit $f: [a,b] \to \mathbb{R}$ une fonction en escalier,
+$\sigma = (a_0, \dots, a_N)$ et $(c_0, \dots, c_{N-1})$ une subdivision et des constantes telles que $f(x) = \sum_{j=0}^{N-1} c_j \mathbb{1}_{[a_j, a_{j+1}[}(x)$ si $x \neq b$.
+Soit $\sigma'=(a'_0, \dots, a'_{M-1})$ et $(c'_0, \dots, c'_{M-1})$ une autre subdivision et d'autres constantes telles que $f(x) = \sum_{k=0}^{M-1} c'_k \mathbb{1}_{[a'_k, a'_{k+1}[}(x)$ pour $x \neq b$.
+On a
+\[ I = \sum_{j=0}^{N-1} c_j (a_{j+1} - a_j) = \sum_{k=0}^{M-1} c'_k (a'_{k+1} - a'_k) = I' \]
+\end{proposition}
+
+\begin{proof}
+On considère à nouveau la subdivision obtenue en réordonnant la réunion des subdivisions $\sigma$ et $\sigma'$, qu'on note $\sigma'' = \sigma \cup \sigma'$. On va montrer que les deux quantités $I$ et $I'$ sont égales à $I'' = \sum_{j=0}^{M+N-1} d_j(a''_{j+1} - a''_j)$. D'ailleurs il suffit de le faire pour $I$.
+On note que $\sigma \subset \sigma''$ (on dit que $\sigma''$ est plus fine que $\sigma$). Supposons que $\sigma''$ ait un point de plus:
+$a_0=a''_{0} < a_1=a''_{1} < \dots < a_n=a''_{n} < a''_{n+1} < a_{n+1}=a''_{n+2} < \dots < a_N=a''_{M+1}=b$.
+$c''_0=c_0, c''_1=c_1, \dots, c''_n=c_n, c''_{n+1}=c_n, c''_{n+2}=c_{n+1}, \dots, c''_{M}=c_{N-1}$.
+\begin{align*}
+I'' &= \sum_{j=0}^{M} (a''_{j+1}-a''_j)c''_j \\
+&= \sum_{j=0}^{n-1} (a_{j+1}-a_j)c_j + (a''_{n+1}-a_n)c_n + (a_{n+1}-a''_{n+1})c_n + \sum_{j=n+2}^{N} c_{j-1}(a_j - a_{j-1}) \\
+&= \sum_{j=0}^{n-1} (a_{j+1}-a_j)c_j + (a''_{n+1}-a_n)c_n + (a_{n+1}-a''_{n+1})c_n + \sum_{j=n+1}^{N-1} c_j(a_{j+1}-a_j) \\
+&= \sum_{j=0}^{n-1} (a_{j+1}-a_j)c_j + (a_{n+1}-a_n)c_n + \sum_{j=n+1}^{N-1} c_j(a_{j+1}-a_j) = I.
+\end{align*}
+\end{proof}
+
+\begin{definition}
+Soit $f: [a,b] \to \mathbb{R}$ une fonction en escalier. On peut trouver une subdivision $\sigma=(a_0, \dots, a_N)$ de $[a,b]$ et des constantes $(c_0, \dots, c_{N-1})$ telles que $(*) f(x) = \sum_{j=0}^{N-1} c_j \mathbb{1}_{[a_j, a_{j+1}[}(x) + f(b)\delta_b$.
+On appelle intégrale de Riemann de $f$ sur $[a,b]$ le nombre réel
+\[ \int_{[a,b]} f = \sum_{j=0}^{N-1} c_j(a_{j+1}-a_j). \]
+Ce nombre ne dépend pas du choix de $\sigma$ tant que $(*)$ a lieu.
+\end{definition}
+
+
+\begin{center}
+    \includegraphics[width=0.8\textwidth]{riemann_step.png}
+\end{center}
+
+\begin{proposition}
+Soit $[a,b] \subset \mathbb{R}$ un intervalle borné. On note $I: \mathcal{E}([a,b]) \to \mathbb{R}$ l'application définie par $I(f) = \int_{[a,b]} f$. L'application $I$ a les propriétés suivantes:
+\begin{enumerate}[i)]
+    \item $\forall \lambda, \mu \in \mathbb{R}, \forall f, g \in \mathcal{E}([a,b]), \quad I(\lambda f + \mu g) = \lambda I(f) + \mu I(g)$.
+    \item $\forall f \in \mathcal{E}([a,b]), f \geq 0 \implies I(f) \geq 0$.
+    \item $\forall f \in \mathcal{E}([a,b]), \quad |I(f)| \leq (b-a) \|f\|_\infty$.
+    \item $\forall c \in ]a,b[, \forall f \in \mathcal{E}([a,b]), \quad \int_{[a,c]} f + \int_{[c,b]} f = \int_{[a,b]} f$.
+    \item $\forall f \in \mathcal{E}([a,b]), \quad |\int_{[a,b]} f| \leq \int_{[a,b]} |f|$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(ii) et (iii) faciles. Pour (i) utiliser la subdivision $\sigma'' = \sigma \cup \sigma'$.
+Pour (iv) considérer la subdivision $\tau$ obtenue en prenant la réunion de $\{c\}$ et des points de $\sigma$.
+Pour (v), utiliser (ii) en notant que $-|f| \leq f \leq |f|$.
+\end{proof}
+\begin{convention}
+Pour $b<a$, on pose $\int_{[b,a]} f = -\int_{[a,b]} f$. Ainsi la relation de Chasles reste valable puisque $\int_{[a,c]} f + \int_{[c,b]} f = \int_{[a,b]} f=0$. On note désormais $\int_a^b f = \int_{[a,b]} f$.
+\end{convention}
+
+\subsection{Intégrale de Riemann des fonctions réglées}
+
+\subsubsection{Fonctions réglées}
+\begin{definition}
+Soit $(f_n)$ une suite de fonctions bornées définies sur un intervalle $I \subset \mathbb{R}$, et $f: I \to \mathbb{R}$ une fonction bornée.
+On dit que $(f_n)$ converge uniformément vers $f$ sur $I$ lorsque $\|f_n - f\|_\infty \to 0$ qd $n \to \infty$
+ie $\sup_{x \in I} |f_n(x) - f(x)| \to 0$ qd $n \to \infty$.
+\end{definition}
+
+
+\begin{center}
+    \includegraphics[width=0.7\textwidth]{uniform_convergence.png}
+\end{center}
+
+\begin{definition}
+On dit qu'une fonction $f:[a,b] \to \mathbb{R}$ est réglée lorsqu'il existe une suite $(f_n)$ de fonctions de $\mathcal{E}([a,b])$ qui converge uniformément vers $f$ sur $[a,b]$. On note $\mathcal{R}([a,b]) = \overline{\mathcal{E}([a,b])}$ l'ensemble des fonctions réglées.
+\end{definition}
+
+\begin{proposition}
+Soit $f:[a,b] \to \mathbb{R}$ une fonction.
+\begin{enumerate}[i)]
+    \item si $f$ est continue, elle est réglée.
+    \item si $f$ est continue par morceaux, elle est réglée.
+    \item si $f$ est limite uniforme d'une suite de fonctions réglées, elle est réglée.
+    \item si $f$ est monotone, elle est réglée.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+i) Soit $f:[a,b] \to \mathbb{R}$ une fonction continue. D'après le théorème de Heine, $f$ est uniformément continue sur $[a,b]$:
+\[ \forall \epsilon > 0, \exists \alpha=\alpha(\epsilon)>0, \forall x,y \in [a,b], |x-y|<\alpha \implies |f(x)-f(y)| \leq \epsilon. \]
+Soit $n \in \mathbb{N}^*$ et $\epsilon = 1/n$. Soit aussi $N_n \in \mathbb{N}^*$ tel que $\frac{b-a}{N_n} < \alpha(\frac{1}{n})$.
+Soit $\sigma^n = (a_0^n, a_1^n, \dots, a_{N_n}^n)$ la subdivision régulière de $[a,b]$ correspondante, et $f_n:[a,b] \to \mathbb{R}$ la fonction en escalier définie par $f_n(b)=f(b)$ et pour $x \in [a,b[$,
+\[ f_n(x) = \sum_{j=0}^{N_n-1} f(a_j^n) \mathbb{1}_{[a_j^n, a_{j+1}^n[}(x). \]
+Pour $x \in [a,b]$, il existe $j=\sigma_n(x)$ tel que $x \in [a_j^n, a_{j+1}^n[$. On a alors $|x-a_j^n| \leq \frac{b-a}{N_n} < \alpha(\frac{1}{n})$ donc $|f(x)-f_n(x)| = |f(x)-f(a_j^n)| \leq \frac{1}{n}$.
+Autrement dit $\|f-f_n\|_\infty \leq \frac{1}{n}$.
+
+ii) Si $f$ est continue par morceaux, on applique ce qui précède sur chacun des morceaux où $f$ est continue.
+
+iii) Soit $f \in \mathcal{C}^0([a,b], \mathbb{R})$ et $(f_n)$ une suite de fonctions continues qui converge vers $f$. Pour chaque $n$, on peut trouver une fonction en escalier $g_n$ telle que $\|f_n-g_n\|_\infty < 1/n$. Soit $\epsilon>0$. Il existe $N_\epsilon \in \mathbb{N}$ tel que $n>N_\epsilon \implies \|f_n-f\|_\infty \leq \epsilon/2$. Soit alors $M_\epsilon = \max(N_\epsilon, N_\epsilon')$.
+Donc pour $n > M_\epsilon$, $\|f-g_n\|_\infty \leq \|f-f_n\|_\infty + \|f_n-g_n\|_\infty \leq \frac{\epsilon}{2} + \frac{1}{n} \leq \epsilon$.
+\end{proof}
+
+\begin{proof}[iv)]
+On suppose $f$ croissante sur $[a,b]$. Soit $\alpha=f(a)$, $\beta=f(b)$.
+Soit $\epsilon>0$, $N = E(\frac{\beta-\alpha}{\epsilon})+1$ et $\alpha_j = \alpha+j\epsilon$.
+Pour chaque seuil $\alpha_j$, on définit l'instant $x_j$ où $f$ dépasse le niveau $\alpha_j$:
+\[ x_j = \inf \{ x \in [a,b], f(x) > \alpha_j \}. \]
+Puisque $f$ est croissante la suite $(x_j)$ l'est aussi.
+Pour $x \in [x_j, x_{j+1}[$ on a $\alpha_j \leq f(x) < \alpha_{j+1}$.
+Soit alors $g_\epsilon(x) = \alpha_j$ si $x \in [x_j, x_{j+1}[$. On a $|f(x)-g_\epsilon(x)| \leq \epsilon$.
+Donc la fct en escalier $g_\epsilon$ approche $f$ à $\epsilon$ près.
+\end{proof}
+
+
+\begin{center}
+    \includegraphics[width=0.6\textwidth]{monotone_approx.png}
+\end{center}
+
+\begin{proposition}
+Soit $f: [a,b] \to \mathbb{R}$ une application. $f$ est réglée si et seulement si $f$ admet en tout point de $[a,b]$ une limite à droite (sauf en b) et une limite à gauche (sauf en a).
+\end{proposition}
+
+\begin{proposition}
+L'ensemble $\mathcal{R}([a,b])$ des fonctions réglées sur $[a,b]$ est un sous-espace vectoriel de l'ensemble des fcts bornées sur $[a,b]$, stable pour $|\cdot|$.
+\end{proposition}
+\begin{proof}Facile.\end{proof}
+
+\subsubsection{Intégrale des fonctions réglées}
+\begin{proposition}
+Soit $f \in \mathcal{R}([a,b])$. Si $(f_n)$ est une suite de fonctions en escalier qui converge uniformément vers $f$, alors la suite $(\int_a^b f_n)$ converge. De plus sa limite ne dépend pas de la suite choisie.
+\end{proposition}
+
+\begin{proof}
+La suite $(\int_a^b f_n)$ est une suite de Cauchy : pour $p,q \in \mathbb{N}$,
+\[ |I_p - I_q| = |\int_a^b f_p - \int_a^b f_q| = |\int_a^b (f_p - f_q)| \leq \int_a^b |f_p - f_q| \leq \|f_p - f_q\|_\infty (b-a). \]
+Donc elle converge vers un réel $I$.
+Si $(g_n)$ est une autre suite de fcts en escalier qui converge uniformément vers $f$, $(\int_a^b g_n)$ converge vers $J$.
+La suite $(h_n)$ définie par $h_{2n}=f_n$, $h_{2n+1}=g_n$ elle aussi converge uniformément vers $f$, donc $(\int_a^b h_n)$ converge vers $K$. Mais $I$ et $J$ sont des valeurs d'adhérence de $(\int_a^b h_n)$ donc $I=K$, $J=K$ et finalement $I=J$.
+\end{proof}
+
+\begin{definition}
+Soit $f \in \mathcal{R}([a,b])$. On appelle intégrale de Riemann de $f$ la quantité
+\[ \int_a^b f = \lim_{n \to \infty} \int_a^b f_n \]
+où $(f_n)$ est une suite de fonctions de $\mathcal{E}([a,b])$ qui converge uniformément vers $f$.
+\end{definition}
+
+\begin{proposition}
+Soit $I: \mathcal{R}([a,b]) \to \mathbb{R}$ définie par $I(f) = \int_a^b f$. L'application $I$ vérifie les propriétés:
+\begin{enumerate}[i)]
+    \item Linéarité: $\int_a^b \lambda f + \mu g = \lambda \int_a^b f + \mu \int_a^b g$.
+    \item Positivité: Si $f \geq 0$, $\int_a^b f \geq 0$ (donc $f \geq g \implies \int_a^b f \geq \int_a^b g$).
+    \item Relation de Chasles: $\int_a^c f + \int_c^b f = \int_a^b f$.
+    \item Inégalité triangulaire: $|\int_a^b f| \leq \int_a^b |f|$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Passer à la limite à partir de ces propriétés pour les éléments de $\mathcal{E}([a,b])$.
+Au passage: (ii) entraîne $\int_a^a f = 0$, comme il se doit.
+\end{proof}
+
+\subsubsection{Primitive des fonctions continues}
+\begin{definition}
+Soit $f:]a,b[ \to \mathbb{R}$ une fonction. On dit que $f$ admet une primitive sur $]a,b[$ lorsqu'il existe une fonction $F:]a,b[ \to \mathbb{R}$ dérivable telle que $F'(x) = f(x)$ pour tout $x \in ]a,b[$.
+\end{definition}
+
+\begin{proposition}
+Si $f:]a,b[ \to \mathbb{R}$ admet une primitive $F$, alors pour tout $C \in \mathbb{R}$, $F+C$ est encore une primitive de $f$. De plus toute primitive de $f$ est de cette forme.
+\end{proposition}
+
+\begin{proof}
+On rappelle que si $F$ est dérivable sur $]a,b[$ avec $F'(x)=0$ pour tout $x \in ]a,b[$, alors $F$ est constante (Théorème de Rolle). Si $F$ et $G$ sont deux primitives de $f$, alors $(G-F)'=0$ donc $G-F=C$ et $G=F+C$. Réciproquement $(F+C)' = F' = f$.
+\end{proof}
+
+\begin{proposition}
+Si $f \in \mathcal{C}^0([a,b])$, la fonction $F: x \mapsto \int_a^x f$ est une primitive de $f$.
+\end{proposition}
+
+\begin{proof}
+$|F(x+h)-F(x)-f(x)h| = |\int_x^{x+h} f(t) dt - h f(x)| = |\int_x^{x+h} (f(t)-f(x)) dt| \leq h \sup_{t \in [x, x+h]} |f(t)-f(x)| = o(h)$ par continuité uniforme de $f$.
+\end{proof}
+
+\begin{remarque}
+Si $f$ est seulement réglée, ça ne marche pas forcément : la fonction $F: x \mapsto \int_a^x f(t) dt$ n'est en général pas dérivable aux points de discontinuité de $f$. Ex: $f = \mathbb{1}_{[c,b]}$, $F(x) = \int_a^x f(t) dt = \begin{cases} 0 & \text{si } x<c \\ x-c & \text{si } x \geq c \end{cases}$.
+\end{remarque}
+
+\begin{notation}
+On note souvent $\int f$ ou $\int^x f$ l'ensemble des primitives de $f$, c'est-à-dire $\int^x f = F+C, C \in \mathbb{R}$.
+\end{notation}
+
+\begin{proposition}[Intégration par parties]
+Soit $f$ et $g$ deux fonctions de classe $\mathcal{C}^1$ sur $[a,b]$. Alors $\int_a^b f g' = [fg]_a^b - \int_a^b f'g$.
+\end{proposition}
+
+\begin{proof}
+$(fg)' = f'g + fg'$ et $\int_a^b (fg)' = [fg]_a^b$ puisque $fg$ est une primitive de $(fg)'$.
+\end{proof}
+
+\begin{remarque}
+$f$ et $g$ doivent être $\mathcal{C}^1$ sur $[a,b]$, y compris donc à droite en $a$ et à gauche en $b$.
+\end{remarque}
+
+\begin{proposition}[Changement de variable]
+Soit $f:[a,b] \to \mathbb{R}$ une fonction continue, et $\varphi:[\alpha, \beta] \to [a,b]$ une fonction $\mathcal{C}^1$ avec $\varphi'(x) > 0$. Alors
+\[ \int_a^b f = \int_\alpha^\beta f \circ \varphi \times \varphi'. \]
+\end{proposition}
+
+\begin{proof}
+Soit $F$ une primitive de $F$. Alors $(F \circ \varphi)' = f \circ \varphi \times \varphi'$.
+\end{proof}
+
+\subsection{Fonctions intégrables au sens de Riemann}
+
+\subsubsection{Sommes de Darboux}
+Soit $f:[a,b] \to \mathbb{R}$ une fonction bornée. Soit $\sigma = (a_0, \dots, a_N)$ une subdivision de $[a,b]$. Pour $j \in \{0, \dots, N-1\}$ on note
+\begin{align*}
+m_j &= \inf \{ f(x), x \in [a_j, a_{j+1}] \} \\
+M_j &= \sup \{ f(x), x \in [a_j, a_{j+1}] \}
+\end{align*}
+
+\begin{definition}
+La quantité $\sum_{j=0}^{N-1} m_j (a_{j+1}-a_j) = D_-(f, \sigma)$ est appelée somme de Darboux inférieure de $f$ sur $[a,b]$ pour $\sigma$. De même la somme de Darboux supérieure de $f$ sur $[a,b]$ pour $\sigma$ est
+\[ D_+(f, \sigma) = \sum_{j=0}^{N-1} M_j(a_{j+1}-a_j). \]
+\end{definition}
+
+\begin{remarque}
+Soit $\varphi$ et $\psi \in \mathcal{E}([a,b])$ définies par $\varphi(x)=m_j$ et $\psi(x)=M_j$ pour $x \in [a_j, a_{j+1}[$, $j \in \{0, \dots, N-1\}$. On a $\varphi \leq f \leq \psi$, et $I(\varphi) = D_-(f,\sigma)$, $I(\psi) = D_+(f,\sigma)$.
+\end{remarque}
+
+\begin{example}
+Soit $f \in \mathcal{E}([a,b])$ avec $f = \sum_{j=0}^{N-1} c_j \mathbb{1}_{[a_j, a_{j+1}[} + f(b)\delta_{\{b\}}$. Je note $\sigma$ la subdivision $\sigma=(a_0, \dots, a_{N-1}, a_N=b)$. Alors $D_-(f,\sigma) = D_+(f,\sigma) = \int_a^b f$.
+\end{example}
+
+\begin{proposition}
+Si $\tau$ est plus fine que $\sigma$, on a
+\[ D_-(f,\sigma) \leq D_-(f,\tau) \leq D_+(f,\tau) \leq D_+(f,\sigma). \]
+\end{proposition}
+
+\begin{proof}
+Pour toute subdivision $\tau$ on a $D_-(f,\tau) \leq D_+(f,\tau)$ puisque $\varphi \leq \psi$.
+Pour montrer les deux autres inégalités, on raisonne par récurrence sur le nombre de points supplémentaires de $\tau$ par rapport à $\sigma$, et on peut se contenter de considérer le cas où $\tau$ contient un point de plus que $\sigma$, qu'on note $c$. Si $\sigma=(a_0, \dots, a_N)$, il existe un unique $j_0 \in \{0, \dots, N-1\}$ tel que $c \in ]a_{j_0}, a_{j_0+1}[$. On a
+\[ D_-(f,\tau) = \sum_{j=0}^{j_0-1} (a_{j+1}-a_j)m_j + (c-a_{j_0})\alpha_{j_0} + (a_{j_0+1}-c)\beta_{j_0} + \sum_{j=j_0+1}^{N-1} (a_{j+1}-a_j)m_j \]
+où $\alpha_{j_0} = \inf_{x \in [a_{j_0}, c]} f(x) \geq \inf_{x \in [a_{j_0}, a_{j_0+1}]} f(x) = m_{j_0}$ et $\beta_{j_0} = \inf_{x \in [c, a_{j_0+1}]} f(x) \geq m_{j_0}$.
+\end{proof}
+
+\begin{center}
+    \includegraphics[width=0.7\textwidth]{darbou_refinement.png}
+\end{center}
+Pour les sommes supérieures, on a $\Pi_{j_0} = \sup_{x \in [a_{j_0}, a_{j_0+1}]} f(x)$ et de même
+\[ D_+(f,\tau) \geq \sum_{j=0}^{j_0-1} M_j(a_{j+1}-a_j) + (c-a_{j_0})\Pi_{j_0} + (a_{j_0+1}-c)\Pi_{j_0} + \sum_{j=j_0+1}^{N-1} M_j(a_{j+1}-a_j) = D_+(f,\sigma) \]
+(Erreur dans les notes, il faut $D_+(f, \tau) \leq D_+(f, \sigma)$).
+L'inégalité correcte est $D_+(f, \tau) \leq (a_{j_0+1}-a_{j_0}) \Pi_{j_0} \implies D_+(f,\tau) \leq D_+(f,\sigma)$.
+
+\begin{proposition}
+Soit $\mathcal{S}$ l'ensemble des subdivisions de $[a,b]$. L'ensemble $\{D_-(f,\sigma), \sigma \in \mathcal{S}\}$ admet une borne supérieure, et $\{D_+(f,\sigma), \sigma \in \mathcal{S}\}$ admet une borne inférieure. On a
+\[ \sup_{\sigma \in \mathcal{S}} D_-(f,\sigma) \leq \inf_{\tau \in \mathcal{S}} D_+(f,\tau). \]
+\end{proposition}
+
+\begin{proof}
+Soit $\tau$ une subdivision de $[a,b]$ fixée. Pour toute subdivision $\sigma$ de $[a,b]$ on a $D_-(f,\sigma) \leq D_-(f, \sigma \cup \tau) \leq D_+(f, \sigma \cup \tau) \leq D_+(f,\tau)$.
+Donc $\{D_-(f,\sigma), \sigma \in \mathcal{S}\}$ est non-vide et majoré ; il admet une borne supérieure $\alpha$ telle que $\alpha \leq D_+(f,\tau)$ pour tout $\tau$. Donc $\sup_{\sigma \in \mathcal{S}} D_-(f,\sigma) = \alpha \leq \inf_{\tau \in \mathcal{S}} D_+(f,\tau)$.
+\end{proof}
+
+\begin{definition}
+On appelle subdivision pointée de $[a,b]$ la donnée
+\begin{enumerate}[i)]
+    \item d'une subdivision $\sigma = (a_0, \dots, a_N)$ de $[a,b]$
+    \item une famille $x = (x_0, x_1, \dots, x_{N-1})$ de points de $[a,b]$ tels que $\forall j, x_j \in [a_j, a_{j+1}]$.
+\end{enumerate}
+\end{definition}
+
+\begin{definition}
+On appelle somme de Riemann de $f$ pour $\sigma$ et $x$ la quantité
+\[ \mathcal{R}(f, \sigma, x) = \sum_{j=0}^{N-1} (a_{j+1}-a_j) f(x_j). \]
+\end{definition}
+
+\begin{proposition}
+On a $D_-(f,\sigma) \leq \mathcal{R}(f,\sigma,x) \leq D_+(f,\sigma)$.
+\end{proposition}
+
+\begin{center}
+    \includegraphics[width=0.8\textwidth]{riemann_sum.png}
+\end{center}
+
+\subsubsection{Fonctions intégrables au sens de Riemann}
+
+\begin{definition}
+Soit $f:[a,b] \to \mathbb{R}$ une fonction bornée. On dit que $f$ est intégrable au sens de Riemann lorsque $\sup_{\sigma} D_-(f,\sigma) = \inf_{\sigma} D_+(f,\sigma)$, où $\sigma$ parcourt l'ensemble $\mathcal{S}$ des subdivisions de $[a,b]$. On note alors
+\[ \int_a^b f(x)dx = \sup_{\sigma \in \mathcal{S}} D_-(f,\sigma) = \inf_{\sigma \in \mathcal{S}} D_+(f,\sigma). \]
+\end{definition}
+
+\begin{proposition}
+$f$ est Riemann-intégrable si et seulement si pour tout $\epsilon > 0$, il existe une subdivision $\sigma_\epsilon$ de $[a,b]$ telle que $D_+(f,\sigma_\epsilon) - D_-(f,\sigma_\epsilon) \leq \epsilon$.
+\end{proposition}
+
+\begin{proof}
+$\Rightarrow$ Supposons $f$ Riemann-intégrable. Soit $I = \sup D_- = \inf D_+$. Pour $\epsilon > 0$, il existe $\sigma_1^-$ et $\sigma_2^+$ $\in \mathcal{S}$ telles que $I - D_-(f,\sigma_1^-) \leq \epsilon/2$ et $D_+(f,\sigma_2^+) - I \leq \epsilon/2$.
+Soit alors $\tau_\epsilon = \sigma_1^- \cup \sigma_2^+$. $\tau$ est plus fine que $\sigma_1^-$ et $\sigma_2^+$ donc
+$D_-(f,\sigma_1^-) \leq D_-(f,\tau_\epsilon) \leq D_+(f,\tau_\epsilon) \leq D_+(f,\sigma_2^+)$.
+Or, $D_+(f,\tau_\epsilon) - D_-(f,\tau_\epsilon) = D_+(f,\tau_\epsilon) - I + I - D_-(f,\tau_\epsilon) \leq D_+(f,\sigma_2^+) - I + I - D_-(f,\sigma_1^-) \leq \epsilon/2 + \epsilon/2 = \epsilon$.
+
+$\Leftarrow$ Réciproquement, supposons que pour tout $\epsilon > 0$, il existe $\sigma_\epsilon$ telle que $D_+(f, \sigma_\epsilon) - D_-(f, \sigma_\epsilon) \leq \epsilon$.
+Alors, pour tout $\epsilon > 0$, $\inf_\sigma (D_+(f,\sigma) - D_-(f,\sigma)) \leq D_+(f,\sigma_\epsilon) - D_-(f,\sigma_\epsilon) \leq \epsilon$.
+Donc $\inf_\sigma D_+(f,\sigma) - \sup_\sigma D_-(f,\sigma) = 0$.
+\end{proof}
+
+\begin{proposition}
+Les fonctions réglées sont Riemann intégrables. De plus
+\[ \inf_{\sigma} D_+(f,\sigma) = \sup_{\sigma} D_-(f,\sigma) = \int_a^b f. \]
+\end{proposition}
+
+\begin{proof}
+Les fonctions en escalier sont Riemann intégrables puisque $\inf D_+ = \int f$ et $\sup D_- = \int f$.
+Soit $f \in \mathcal{R}([a,b])$. On a vu que $f$ est bornée. D'autre part, il existe une suite $(f_n)$ de $\mathcal{E}([a,b])$ qui converge uniformément vers $f$. Soit $\epsilon>0$. Il existe $N=N(\epsilon) \in \mathbb{N}$ tel que $n \geq N \implies \|f-f_n\|_\infty \leq \epsilon / (3(b-a))$.
+En particulier, si $\sigma = (x_0, \dots, x_p)$ est une subdivision quelconque de $[a,b]$, on a pour tout $j \in \{0, \dots, p-1\}$,
+$\inf_{x \in [x_j, x_{j+1}]} f(x) \geq \inf_{x \in [x_j, x_{j+1}]} f_n(x) - \frac{\epsilon}{3(b-a)}$
+et $\sup_{x \in [x_j, x_{j+1}]} f(x) \leq \sup_{x \in [x_j, x_{j+1}]} f_n(x) + \frac{\epsilon}{3(b-a)}$.
+En passant aux sommes de Darboux, on obtient
+$D_-(f,\sigma) \geq D_-(f_n,\sigma) - \epsilon/3$ et $D_+(f,\sigma) \leq D_+(f_n,\sigma) + \epsilon/3$.
+Donc $\sup_\sigma D_-(f,\sigma) \geq \sup_\sigma D_-(f_n,\sigma) - \epsilon/3$ et $\inf_\sigma D_+(f,\sigma) \leq \inf_\sigma D_+(f_n,\sigma) + \epsilon/3$.
+Comme $f_n$ est en escalier, elle est Riemann intégrable, et l'on obtient
+$\sup_\sigma D_-(f,\sigma) \geq \int_a^b f_n - \epsilon/3$ et $\inf_\sigma D_+(f,\sigma) \leq \int_a^b f_n + \epsilon/3$.
+D'où, pour tout $\epsilon>0$, $\inf D_+ - \sup D_- \leq 2\epsilon/3$.
+Enfin $|\int_a^b f_n - \int_a^b f| \leq (b-a) \|f_n-f\|_\infty \to 0$, donc $\int_a^b f_n \to \int_a^b f$.
+\end{proof}
+
+\begin{proposition}
+Soit $f:[a,b] \to \mathbb{R}$ une fonction Riemann intégrable. Si $(\sigma_n)$ est une suite de subdivisions de $[a,b]$ telle que $\delta(\sigma_n) \to 0$ quand $n \to \infty$, alors $D_-(f,\sigma_n)$ et $D_+(f,\sigma_n)$ tendent vers $\int_a^b f(x)dx$ quand $n \to \infty$. C'est donc aussi le cas pour toute suite de sommes de Riemann associées aux $\sigma_n$.
+\end{proposition}
+
+\begin{proof}
+Soit $\epsilon>0$. On a montré qu'il existe $\varphi \in \mathcal{E}([a,b])$ telle que $\|f-\varphi\|_\infty \leq \epsilon / (3(b-a))$. À $\varphi$ on associe une subdivision $\tau=(a_0, \dots, a_N)$ telle que $\varphi(x) = \sum \varphi(a_j) \mathbb{1}_{[a_j, a_{j+1}[}(x)$. Soit $\delta=\delta(\epsilon)$ son pas.
+Puisque $\delta(\sigma_n) \to 0$, il existe $n_0$ tq $\delta(\sigma_n) < \delta(\epsilon)$. On considère alors $\sigma'=\sigma_n \cup \tau$. Son pas est $\delta(\sigma') \leq \max(\delta(\sigma_n), \delta(\tau)) = \delta(\tau)$. De plus $\sigma'$ est plus fine que $\tau$ et $\sigma_n$, d'où
+$D_-(f,\tau) \leq D_-(f,\sigma') \leq D_+(f,\sigma') \leq D_+(f,\tau)$.
+On a vu que $D_+(f,\tau) - D_-(f,\tau) \leq \epsilon$. Or $D_+(f,\sigma') - D_-(f,\sigma') \leq D_+(f,\tau) - D_-(f,\tau)$ puisque $\sigma'$ affine $\tau$. Donc $D_+(f,\sigma') - D_-(f,\sigma') \leq \epsilon$.
+\end{proof}
+
+\begin{remarque}
+Lorsque $\sigma_n$ est la subdivision régulière $\sigma_n=(a_0, \dots, a_n)$ avec $a_j = a+j\frac{b-a}{n}$, et $x_j=a_j$, on obtient
+\[ \mathcal{R}(f,\sigma_n,x) = \frac{b-a}{n} \sum_{j=0}^{n-1} f(a+j\frac{b-a}{n}) \to \int_a^b f(x)dx \text{ qd } N \to \infty. \]
+\end{remarque}
+
+\begin{proposition}
+L'ensemble des fonctions Riemann intégrables sur $[a,b]$ est un sous-espace vectoriel de $\mathcal{B}([a,b])$. L'application $I$ qui à $f$ associe $I(f)=\int_a^b f(x)dx$ vérifie toutes les propriétés vues pour l'intégrale des fonctions réglées.
+\end{proposition}
+
+\begin{example}[Une fonction qui n'est pas Riemann intégrable]
+Soit $f:[0,1] \to \mathbb{R}$ la fonction de Dirichlet définie par
+\[ f(x) = \begin{cases} 1 & \text{si } x \in [0,1] \cap \mathbb{Q} \\ 0 & \text{sinon} \end{cases} \]
+Pour toute subdivision $\sigma$ de $[0,1]$ on a $D_-(f,\sigma)=0$ et $D_+(f,\sigma)=1$.
+Donc $\sup D_-(f,\sigma) < \inf D_+(f,\sigma)$.
+\end{example}
+
+\begin{example}[Une fonction Riemann intégrable qui n'est pas réglée]
+On considère la fonction T (de Thomae) définie sur $[0,1]$ par
+\[ T(x) = \begin{cases} 1/q & \text{si } x \in \mathbb{Q} \text{ et } x=p/q \text{ (irréductible)} \\ 0 & \text{sinon} \end{cases} \]
+Cette fonction a une infinité de points de discontinuité (les rationnels), donc elle n'est pas réglée. Pourtant, T est Riemann-intégrable, et $\int_0^1 T(x)dx=0$.
+\end{example}
+
+\section{Insuffisances de l'intégrale de Riemann}
+
+\subsubsection{Quelles fonctions peut-on intégrer?}
+Essentiellement les fonctions continues, ou continues par morceaux. On peut même prouver le résultat suivant:
+\begin{proposition}
+Une fonction bornée sur $[a,b]$ est intégrable au sens de Riemann si et seulement si l'ensemble des points où elle n'est pas continue est de mesure nulle.
+\end{proposition}
+On verra plus loin ce que l'expression "être de mesure nulle" signifie précisément, mais on se doute que cela veut dire qu'il est petit.
+
+Voici un exemple de fonction qui est bornée, mais n'est pas intégrable au sens de Riemann: la fonction $\mathbb{1}_{\mathbb{Q} \cap [0,1]}$. En effet ce n'est pas une fonction réglée sur $[0,1]$: elle n'admet de limite à gauche ou à droite en aucun point de $[0,1]$. Pourtant, posant $f_n(x) = \lim_{m \to \infty} (\cos(n!\pi x))^{2m}$, on peut voir que $f_n$ est en escalier, d'intégrale nulle, et que $(f_n)$ converge simplement vers $\mathbb{1}_{\mathbb{Q} \cap [0,1]}$. Il est regrettable qu'on ne puisse pas écrire $\int_0^1 \mathbb{1}_{\mathbb{Q} \cap [0,1]}(x)dx = \lim_{n \to \infty} \int_0^1 f_n(x) = 0$.
+
+\subsubsection{Est-ce que l'intégrale de la limite d'une suite de fonctions est la limite des intégrales?}
+On vient de voir que non! Encore un exemple:
+Soit $f_n: [0,1] \to \mathbb{R}$ définie par
+\[ f_n(x) = \begin{cases}
+n^2 x & \text{pour } x \in [0, 1/n] \\
+2n - n^2 x & \text{pour } x \in ]1/n, 2/n] \\
+0 & \text{pour } x \in ]2/n, 1]
+\end{cases} \]
+On a $\int_0^1 f_n(x) dx = \frac{1}{2} \times \text{base} \times \text{hauteur} = \frac{1}{2} \times \frac{2}{n} \times n = 1$.
+Mais $\lim_{n \to \infty} f_n(x) = 0$ pour tout $x$, donc $\int_0^1 \lim_{n \to \infty} f_n(x) dx = 0$.
+ie
+\[ \lim_{n \to \infty} \int_0^1 f_n(x)dx \neq \int_0^1 \lim_{n \to \infty} f_n(x) dx \]
+
+
+\begin{center}
+    \includegraphics[width=0.6\textwidth]{triangle_fn.png}
+\end{center}
+
+\end{document}

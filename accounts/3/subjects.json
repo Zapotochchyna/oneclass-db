@@ -1,0 +1,26 @@
+{
+  "subjects": [
+    {
+      "id": "32a47a9b-9aab-4534-9c0a-74fa578e1ff9",
+      "name": "Measure Theory",
+      "content_groups": [
+        {
+          "id": "27fddb92-d18f-4f3b-a103-c92487b5631a",
+          "title": "Amphi 1",
+          "notes": [],
+          "files": [
+            "accounts/3/subjects/32a47a9b-9aab-4534-9c0a-74fa578e1ff9/groups/27fddb92-d18f-4f3b-a103-c92487b5631a/files/integration_ch1.pdf"
+          ],
+          "images": [],
+          "videos": [],
+          "generated_tex": null,
+          "generated_pdf": null
+        }
+      ],
+      "global_files": [],
+      "global_images": [],
+      "created_at": "2025-11-24T12:58:43.430726Z"
+    }
+  ],
+  "updated_at": "2025-11-24T12:59:05.423063Z"
+}

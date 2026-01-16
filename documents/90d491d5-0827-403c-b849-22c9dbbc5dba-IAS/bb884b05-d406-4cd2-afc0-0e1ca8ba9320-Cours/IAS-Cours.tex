@@ -1,0 +1,455 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{textcomp}
+\usepackage[french]{babel}
+\usepackage{amssymb,amsmath,amsthm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{float}
+\usepackage{fancyhdr}
+\usepackage{array}
+\usepackage{listings}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[margin=1in]{geometry}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+\newtheorem{solution}{Solution}
+\newtheorem{example}{Example}
+
+\begin{document}
+\sloppy
+
+\section{Apprentissage Supervisé: Régression}
+
+L'apprentissage supervisé est un type d'apprentissage automatique où le modèle apprend à partir de données étiquetées. Dans le cas de la régression, l'objectif est de prédire une valeur continue.
+
+On dispose de paires de données $(x,y)$, où $x$ est l'entrée (caractéristiques) et $y$ est la sortie (valeur cible). L'objectif est de trouver une fonction $f$ telle que $f(x) \approx y$.
+
+\begin{figure}[H]
+    \centering
+    
+    \includegraphics[width=0.6\linewidth]{regression_scatter.png}
+    \caption{Exemple de paires de données $(x,y)$ pour une tâche de régression.}
+\end{figure}
+
+\subsection{Types de modèles de régression}
+\begin{itemize}
+    \item \textbf{Linéaire:}
+    \begin{itemize}
+        \item Pour une dimension d'entrée (D=1): $f(x) = ax + b$
+        \item Pour plusieurs dimensions d'entrée (D>1): $f(\vec{x}) = \vec{a} \cdot \vec{x} + b$
+    \end{itemize}
+    \item \textbf{Polynomiale naïve (degré P):} Pour une seule dimension d'entrée $x \in \mathbb{R}$, le modèle est une somme de polynômes.
+    \[
+    f(x) = \sum_{p=0}^{P} a_p x^p
+    \]
+\end{itemize}
+
+\subsection{Vocabulaire}
+\begin{itemize}
+    \item \textbf{Entrées}: $\vec{x}^{(n)} = (x_d^{(n)})_{d \in [1,...,D]}$. L'ensemble des données d'entrée est $X = \{\vec{x}^{(n)}\}_{n \in [1,...,N]}$. Chaque dimension $d$ représente un \textbf{attribut} (\textit{feature}) d'entrée.
+    \item \textbf{Sorties}: $y^{GT,(n)} \in \mathbb{R}$. Elles sont connues, ce qui caractérise l'apprentissage \textbf{supervisé}.
+    \item \textbf{Tâche}: \textbf{Régression}, c'est-à-dire la prédiction d'un \textit{label} continu.
+    \item \textbf{Modèle}: Par exemple, un modèle polynomial: $f(\vec{x}) = \sum_{p=0}^{P} a_p x^p$.
+    \item \textbf{Paramètres}: L'ensemble des paramètres à apprendre, noté $\theta$. Pour le modèle polynomial, $\theta = \{a_0, a_1, \dots, a_P\}$.
+    \item \textbf{Objectif}: Minimiser l'écart entre la sortie prédite $y_{prédit}$ et la vraie sortie $y_{vrai}$.
+\end{itemize}
+
+\subsection{Optimisation du modèle}
+Pour trouver les meilleurs paramètres $\theta$, on doit définir une fonction de coût (ou de perte) et la minimiser.
+
+\begin{itemize}
+    \item \textbf{Méthode des moindres carrés (Least Squared Error)}: Une fonction de coût courante est l'erreur quadratique moyenne.
+    \[
+    \mathcal{L} = J = \frac{1}{N} \sum_{n=1}^{N} (f_{\theta}(x_n) - y_n)^2
+    \]
+    Cette fonction de coût est \textbf{convexe}, ce qui garantit qu'un minimum local est aussi un minimum global.
+    \item \textbf{Optimisation par Descente de gradient}: C'est un algorithme itératif pour trouver le minimum d'une fonction. On met à jour les paramètres dans la direction opposée au gradient de la fonction de coût.
+    \[
+    \vec{\theta} \rightarrow \vec{\theta} - \eta \nabla_{\vec{\theta}} J
+    \]
+    où $\eta$ est le taux d'apprentissage (\textit{learning rate}), un hyper-paramètre qui contrôle la taille des pas de mise à jour.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    
+    \includegraphics[width=\linewidth]{gradient_descent_steps.png}
+    \caption{Visualisation de la descente de gradient pour une régression linéaire avec différents taux d'apprentissage $\eta$. Un $\eta$ trop petit converge lentement, tandis qu'un $\eta$ trop grand peut diverger.}
+\end{figure}
+
+La descente de gradient peut être expliquée en 1 dimension, en d dimensions, et le concept peut être étendu des modèles linéaires à l'utilisation de \textit{feature maps} pour des modèles plus complexes.
+
+\subsection{Résumé / Glossaire}
+\begin{itemize}
+    \item \textbf{Apprentissage Supervisé}: Apprentissage à partir de données avec des étiquettes connues (vérité terrain ou \textit{Ground Truth}).
+    \item \textbf{Descente de Gradient (GD)}: Algorithme d'optimisation itératif. Le \textbf{Gradient} est la dérivée d'une fonction de plusieurs variables.
+    \item \textbf{Exemples}: Points de données d'entrée (taille $N$ du \textit{training set}).
+    \item \textbf{Input features}: Attributs d'un point de données (Dimensionalité $D$).
+    \item \textbf{Output}: Label ou valeur à apprendre. Valeur réelle pour la régression, valeur discrète pour la classification.
+    \item \textbf{Modèle}, \textbf{prédiction}, \textbf{paramètres $\Theta$}.
+    \item \textbf{Fonction coût $J(\Theta, X)$ = fonction de perte $\mathcal{L}$}: Mesure de l'erreur du modèle.
+    \item \textbf{Fitting = learning}: Optimisation de la fonction coût $J(\Theta, X)$.
+    \item \textbf{Initialisation, algos itératifs}: Le processus d'apprentissage se fait par étapes.
+    \item \textbf{1 époque}: 1 itération complète sur les $N$ exemples du \textit{training set}.
+    \item \textbf{Séparabilité linéaire}: Concerne la classification; existence d'un hyperplan qui sépare parfaitement les classes.
+\end{itemize}
+
+\section{Apprentissage non supervisé}
+Contrairement à l'apprentissage supervisé, l'apprentissage non supervisé travaille avec des données non étiquetées. L'objectif est de découvrir des structures ou des motifs cachés dans les données.
+
+Cas concrets typiques:
+\begin{itemize}
+    \item Estimation de densité
+    \item \textbf{Clustering}
+    \item Réduction dimensionnelle
+    \item Réduction du bruit
+\end{itemize}
+
+\subsection{Algorithme des K-moyennes (K-means)}
+\subsubsection{Définition et intuition}
+L'algorithme K-moyennes est une méthode de \textit{clustering} qui vise à partitionner un ensemble de $N$ points de données en $K$ groupes (clusters) distincts. Essentiellement, on cherche à trouver des groupes de points "proches" en un certain sens. Cela revient à trouver une \textbf{affectation} pour chaque point à un groupe.
+
+\begin{figure}[H]
+    \centering
+    
+    \includegraphics[width=0.4\linewidth]{kmeans_definition_plot.png}
+    \caption{Un groupe de points (cluster) à identifier.}
+\end{figure}
+
+L'idée de base est que le clustering devrait satisfaire deux conditions, appliquées de manière itérative:
+\begin{enumerate}
+    \item Le \textbf{représentant} (ou centroïde) de chaque cluster se situe au point moyen (barycentre) des points de ce groupe.
+    \item Un \textbf{point} appartient au cluster dont le représentant est le plus proche.
+\end{enumerate}
+
+\subsubsection{Pas à pas (intuition)}
+L'algorithme procède itérativement en alternant entre ces deux étapes:
+\begin{enumerate}
+    \item \textbf{Étape d'affectation (Expectation):} Assigner chaque point de données au centroïde le plus proche.
+    \item \textbf{Étape de mise à jour (Maximization):} Recalculer les centroïdes comme la moyenne de tous les points de données assignés à ce cluster.
+\end{enumerate}
+L'algorithme converge lorsque les affectations des points aux clusters ne changent plus.
+
+\begin{figure}[H]
+    \centering
+    
+    \includegraphics[width=\linewidth]{kmeans_steps.png}
+    \caption{Visualisation des étapes de l'algorithme K-moyennes. (a) Initialisation des centroïdes. (b, d, f, h) Étapes d'affectation des points. (c, e, g, i) Étapes de mise à jour des centroïdes. L'algorithme converge en quelques itérations.}
+\end{figure}
+
+\subsubsection{Dérivation (re-formulation)}
+On peut formaliser l'algorithme K-moyennes comme la \textbf{minimisation} d'une fonction de coût $J$, qui est la somme des carrés des distances euclidiennes entre chaque point et le centroïde de son cluster:
+\[ J = \sum_{n=1}^{N} \sum_{k=1}^{K} a_{nk} ||\vec{x}_n - \vec{\mu}_k||^2 \]
+où $a_{nk}=1$ si le point $\vec{x}_n$ est assigné au cluster $k$, et $0$ sinon. $\vec{\mu}_k$ est le centroïde du cluster $k$.
+
+La minimisation de $J$ se fait en optimisant alternativement par rapport aux $\vec{\mu}_k$ et aux $a_{nk}$.
+
+\begin{itemize}
+    \item \textbf{Étape 1: À affectations $a_{nk}$ fixées}, on minimise $J$ en ré-assignant les représentants $\vec{\mu}_k$.
+    En dérivant $J$ par rapport à $\vec{\mu}_k$ et en annulant le gradient, on trouve que le $\vec{\mu}_k$ optimal est le barycentre des points du cluster $k$:
+    \[ \vec{\mu}_k = \frac{\sum_n a_{nk} \vec{x}_n}{\sum_n a_{nk}} \]
+    \item \textbf{Étape 2: À représentants $\vec{\mu}_k$ fixés}, on minimise $J$ en ré-assignant les affectations $a_{nk}$.
+    Pour chaque point $n$, on choisit l'affectation qui minimise sa contribution à $J$. Cela revient à l'assigner au cluster dont le centroïde est le plus proche:
+    \[ a_{nk}^* = \begin{cases} 1 & \text{si } k = \text{argmin}_{k'} ||\vec{x}_n - \vec{\mu}_{k'}|| \\ 0 & \text{sinon} \end{cases} \]
+\end{itemize}
+Ces deux étapes correspondent exactement aux étapes intuitives de l'algorithme. On peut montrer que cet algorithme converge en un temps fini vers un minimum local de $J$.
+
+Il existe aussi des \textbf{affectations molles} (\textit{soft assignments}) où un point peut appartenir à plusieurs clusters avec une certaine probabilité. Par exemple:
+\[ a_{nk}^* = \frac{\exp(-\beta||\vec{x}_n - \vec{\mu}_k||)}{\sum_{k'} \exp(-\beta||\vec{x}_n - \vec{\mu}_{k'}||)} \]
+
+\subsubsection{Autres méthodes de clustering}
+\begin{itemize}
+    \item \textbf{K-medoids}: Similaire à K-moyennes, mais les représentants (médoïdes) sont contraints d'être des points de données existants.
+    \item \textbf{Gaussian Mixture Models (GMMs)}: Suppose que les clusters sont des distributions gaussiennes. L'algorithme EM (Expectation-Maximization) est utilisé pour l'apprentissage.
+    \item \textbf{Algorithmes agglomératifs}: Approche hiérarchique "bottom-up". On part de $K=N$ clusters (chaque point est un cluster) puis on fusionne les clusters les plus proches.
+    \item \textbf{Algorithmes hiérarchiques diviseurs}: Approche "top-down". On part de $K=1$ et on divise les clusters.
+    \item \textbf{t-SNE (t-distributed stochastic neighbor embedding)}: Principalement utilisé pour la visualisation de données de grande dimension.
+\end{itemize}
+
+\section{Traitement Automatique des Langues (TAL)}
+
+Le TAL est un domaine de l'intelligence artificielle qui se concentre sur l'interaction entre les ordinateurs et le langage humain.
+
+\subsection{Motivations}
+\begin{itemize}
+    \item Classification de textes (ex: spam/non-spam)
+    \item Redirection automatique de mails
+    \item Recherche d'information (trouver le document le plus proche d'une requête)
+\end{itemize}
+
+\subsection{Comment encoder du texte ?}
+Les modèles d'apprentissage automatique nécessitent des entrées numériques. Le texte doit donc être transformé.
+\begin{itemize}
+    \item \textbf{Niveau caractère}: On pourrait noter l'occurrence de chaque caractère. Cependant, la longueur des textes est variable et le lien entre caractères et sens est très faible. C'est donc une approche peu utile.
+    \item \textbf{Niveau mot}: L'intuition est de trouver les mots typiques d'une classe et de les compter. Le mot est une unité qui a du sens. L'idée est donc d'encoder les mots, pas les caractères.
+\end{itemize}
+
+\subsubsection{Tokenization}
+La première étape est de découper le texte en unités de base, appelées \textbf{tokens}. C'est la \textit{tokenization}.
+\begin{itemize}
+    \item \textbf{Façon "bête" (mais efficace)}: Utiliser une expression régulière pour couper les séquences de caractères en "mots".
+    \item \textbf{Façon intelligente}: Utiliser des règles complexes, contextuelles et spécifiques à la tâche.
+\end{itemize}
+
+\textbf{Vocabulaire technique}:
+\begin{itemize}
+    \item \textbf{Type}: Forme unique d'un mot qui apparaît dans le texte.
+    \item \textbf{Token}: Instance d'un type dans le texte. Remplacer le "mot" par un identifiant qui pointe vers le type.
+    \item \textbf{Vocabulaire V}: Liste des types qu'on souhaite retenir.
+\end{itemize}
+La \textbf{taille d'un texte} est son nombre de tokens. La \textbf{richesse de vocabulaire} est son nombre de types.
+
+\subsection{Encodages / Feature-building}
+À partir du comptage de mots $X(n,v)$ = "combien de fois le type $v$ apparaît dans le document $n$", on peut créer différentes représentations.
+
+\begin{itemize}
+    \item \textbf{Sac de mots (Bag of Words, BOW)}: On ne fait rien de plus. On représente chaque document par un vecteur où chaque dimension correspond à un type du vocabulaire et la valeur est le nombre d'occurrences de ce type. L'ordre des mots est perdu.
+    \item \textbf{Binarisation}: On se restreint à un sac de mots binaire. La valeur est 1 si le mot apparaît ($X(n,v) > 0$) et 0 sinon.
+    \item \textbf{TF-IDF}: Une méthode plus fine qui pondère l'importance des mots.
+\end{itemize}
+
+\subsubsection{TF-IDF (Term Frequency - Inverse Document Frequency)}
+L'idée est de comparer les fréquences des types entre les documents. Certains types sont spécifiques à un thème et devraient avoir plus de poids.
+
+\begin{itemize}
+    \item \textbf{Term Frequency (TF)}: Mesure la fréquence d'un terme dans un document.
+    \[ TF(t,d) = \text{nombre de fois où le type } t \text{ apparaît dans le document } d \]
+    Les mots très fréquents (comme les \textit{stopwords} "le", "la", "de") auront un TF élevé mais ne sont pas forcément discriminants.
+
+    \item \textbf{Inverse Document Frequency (IDF)}: Mesure la rareté d'un terme dans l'ensemble du corpus. On veut que les types les plus communs "comptent pour moins".
+    \[ DF(t) = \text{nombre de documents où le type } t \text{ apparaît au moins une fois} \]
+    La version brute de l'IDF est:
+    \[ IDF(t) = \log\left(\frac{N_{docs}}{DF(t)}\right) \]
+    Une version régularisée (plus continue et qui évite les divisions par zéro) est souvent utilisée:
+    \[ IDF(t) = \log\left(\frac{1+N_{docs}}{1+DF(t)}\right) + 1 \]
+    \textbf{Interprétation}:
+    \begin{itemize}
+        \item Types très courants: $DF(t) \approx N_{docs} \implies IDF(t) \approx 1$.
+        \item Types très rares: $DF(t) \approx O(1) \implies IDF(t) \approx \log(N_{docs})$.
+        \item Types intermédiaires: $1 \ll DF(t) \ll N_{docs} \implies IDF(t) \approx \log(N_{docs}/DF(t))$.
+    \end{itemize}
+
+    \item \textbf{Score TF-IDF}: Le score final est le produit du TF et de l'IDF.
+    \[ TFIDF(t,d) = TF(t,d) \cdot IDF(t) \]
+    Le terme IDF dépend de tout le corpus, il est donc "appris" sur l'ensemble des données. Le terme TF ne dépend que du document $d$.
+    On obtient un vecteur de taille $|V|$ pour chaque document, où chaque valeur est un réel (le score TF-IDF) plutôt qu'un simple comptage.
+\end{itemize}
+
+\section{Réseaux de Neurones et Plongements de Mots}
+Les méthodes comme le sac de mots ou TF-IDF ont des limites : l'ordre des mots est perdu et la notion de similarité sémantique n'est pas capturée (par ex: "vélo" et "bicyclette" sont deux features indépendantes).
+
+\subsection{Multi-Layer Perceptron (MLP)}
+\begin{itemize}
+    \item \textbf{Un perceptron}: C'est un "neurone" qui calcule une somme pondérée de ses entrées et produit une sortie. Pour une entrée $\vec{x}$, la sortie est $y = \vec{w} \cdot \vec{x}$. C'est une sortie réelle.
+    \item \textbf{Accoler plusieurs perceptrons}: On peut créer une "couche" de neurones. Chaque neurone a son propre vecteur de poids $\vec{w}_i$.
+    \[ h_1 = \vec{w}_1 \cdot \vec{x}, \quad h_2 = \vec{w}_2 \cdot \vec{x}, \quad \dots, \quad h_H = \vec{w}_H \cdot \vec{x} \]
+    La sortie de cette couche est un vecteur de réels $\vec{h} = (h_1, h_2, \dots, h_H)$.
+    \item \textbf{Mettre une autre couche derrière}: On peut empiler les couches. La sortie $\vec{h}$ de la première couche devient l'entrée de la seconde.
+    \[ y_1 = \vec{w'}_1 \cdot \vec{h}, \quad \dots, \quad y_D = \vec{w'}_D \cdot \vec{h} \]
+    Cet empilement de couches forme un Perceptron Multi-Couches.
+    \item \textbf{Fonction d'activation}: En pratique, on applique une fonction non-linéaire (fonction d'activation) à la sortie de chaque neurone. Cela permet au réseau d'apprendre des relations non-linéaires complexes.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+
+\includegraphics[width=0.9\linewidth]{mlp_schema.gv.png}
+\caption{Schéma d'un MLP à 4 couches cachées, avec 5 neurones par couche.}
+\end{figure}
+
+\subsection{Auto-Encodeur}
+Un auto-encodeur est un type de réseau de neurones utilisé pour l'apprentissage non supervisé, typiquement pour la réduction de dimensionnalité ou l'apprentissage de features.
+
+\begin{itemize}
+    \item \textbf{Structure}: Il est composé d'un \textit{encodeur} qui comprime l'entrée en une représentation de plus faible dimension (appelée représentation latente ou \textit{encoding}), et d'un \textit{décodeur} qui reconstruit l'entrée à partir de cette représentation.
+    \item \textbf{Forme matricielle}: Soit $E$ la matrice de l'encodeur (taille $D \times H$) et $W$ la matrice du décodeur (taille $H \times D'$).
+    \[ \vec{h} = \vec{x} \cdot E \quad (\text{encodage}) \]
+    \[ \vec{y} = \vec{h} \cdot W = \vec{x} \cdot E \cdot W \quad (\text{décodage}) \]
+    \item \textbf{Cas particulier}: On a un auto-encodeur si $D'=D$ (on veut reconstruire l'entrée) et $H \ll D$ (la couche cachée $H$ est un goulot d'étranglement, forçant une compression).
+    \item \textbf{Fonction Coût}: On veut que la sortie $\vec{y}$ soit la plus proche possible de l'entrée $\vec{x}$. On minimise donc $||\vec{y} - \vec{x}||^2$.
+    \item \textbf{Intérêt}: La représentation compressée $\vec{h} = \vec{x} \cdot E$ est une version de basse dimension de l'entrée $\vec{x}$ qui conserve l'information essentielle. Elle peut être utilisée pour explorer ou visualiser les données.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+
+\includegraphics[width=0.7\linewidth]{autoencoder_schema.gv.png}
+\caption{Schéma d'un auto-encodeur simple. L'encodeur et le décodeur peuvent être plus complexes que juste une seule couche.}
+\end{figure}
+
+\subsection{word2vec}
+word2vec est un ensemble de modèles qui produisent des \textbf{plongements de mots} (\textit{word embeddings}). Ce sont des représentations vectorielles de mots dans un espace continu de faible dimension.
+
+\textbf{Motivations}:
+\begin{itemize}
+    \item \textbf{L'ordre des mots compte}, et le \textbf{contexte} autour d'un mot donne son sens. ("You shall know a word by the context it keeps." - Firth, 1957).
+    \item L'espace de Bag of Words ou de TF-IDF a une dimension trop grande ($|V|$) et n'a pas de structure liée à la sémantique.
+    \item L'objectif est d'apprendre le lien mot-contexte.
+\end{itemize}
+
+\subsubsection{Skip-gram}
+C'est une des architectures de word2vec.
+\begin{itemize}
+    \item \textbf{Objectif}: Étant donné un mot, prédire son contexte.
+    \item \textbf{Contexte}: Les mots autour du mot d'entrée, dans une fenêtre d'une certaine taille (ex: -2/+2 mots).
+    \item \textbf{Exemple}: Pour la phrase "Pensez à protéger l'arbre fruitier du gel en hiver", si le mot d'entrée est "arbre", les paires (input, output) sont (arbre, protéger), (arbre, l'), (arbre, fruitier), (arbre, du).
+    \item \textbf{Modèle}: Un simple auto-encodeur. Plus précisément, on utilise un réseau de neurones avec une seule couche cachée (la couche de plongement). L'entrée est un vecteur \textit{one-hot} représentant le mot central, et la sortie est une distribution de probabilité sur le vocabulaire pour les mots de contexte.
+\end{itemize}
+
+\subsubsection{Intérêt des plongements}
+Dans l'espace des mots encodés (l'espace de plongement), on capture le sens des mots.
+\begin{itemize}
+    \item Les mots sémantiquement proches sont proches dans l'espace vectoriel.
+    \item On peut observer des relations analogiques par des opérations vectorielles, comme la fameuse analogie:
+    \[ \text{vec}(\text{"Roi"}) - \text{vec}(\text{"Homme"}) + \text{vec}(\text{"Femme"}) \approx \text{vec}(\text{"Reine"}) \]
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    
+    \includegraphics[width=0.5\linewidth]{word2vec_analogy.png}
+    \caption{Illustration des analogies dans l'espace de plongement. Les flèches bleues représentent la relation "royale", les flèches rouges la relation "genre".}
+\end{figure}
+
+
+\subsubsection{Remarques}
+De nombreux hyper-paramètres influencent la qualité des plongements:
+\begin{itemize}
+    \item Architecture (Skip-gram vs CBOW)
+    \item Dimension du plongement (H)
+    \item Taille de la fenêtre de contexte
+    \item Taille du corpus, style, langue
+    \item Autres détails techniques (taux d'apprentissage, etc.)
+\end{itemize}
+L'évaluation peut être intrinsèque (ex: analogies) ou extrinsèque (performance sur une tâche en aval comme la classification de texte). Des problèmes comme la polysémie ("avocat" fruit vs "avocat" métier) restent un défi.
+
+\section{Arbres de Décision}
+
+Les arbres de décision sont des modèles non-paramétriques d'apprentissage supervisé utilisés pour la classification et la régression.
+
+\subsection{Idée générale}
+L'idée est de construire un arbre de questions successives pour classifier les données.
+\begin{itemize}
+    \item On classifie \textit{feature} par \textit{feature}.
+    \item On pose \textbf{1 question} sur \textbf{1 feature} à la fois (ex: "petal width (cm) $\leq 0.8$ ?").
+    \item Cela crée \textbf{1 branchement} qui mène à \textbf{1 division des data}.
+    \item À la génération suivante, les questions posées aux sous-groupes sont différentes. On questionne seulement les données restantes dans la branche.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    
+    \includegraphics[width=0.9\linewidth]{decision_tree_iris.gv.png}
+    \caption{Exemple d'un arbre de décision simple pour la classification des fleurs d'iris.}
+\end{figure}
+
+\subsection{Comment construire un bon arbre ?}
+À chaque génération, il faut choisir:
+\begin{enumerate}
+    \item \textbf{Quelle feature} sera le sujet de la question.
+    \item \textbf{Quelle sera la valeur du seuil} qui constitue la question.
+\end{enumerate}
+L'idée est de choisir la paire (feature, seuil) qui produit les feuilles les plus "pures" possibles, c'est-à-dire des feuilles où les données appartiennent majoritairement à une seule classe.
+
+\textbf{Critères de pureté}:
+\begin{itemize}
+    \item \textbf{Gini Impurity}: Mesure la probabilité de mal classifier un élément choisi au hasard si on l'étiquetait aléatoirement selon la distribution des étiquettes dans le sous-ensemble. Une pureté de Gini de 0 signifie que tous les éléments du nœud appartiennent à la même classe.
+    \item \textbf{Entropie}: Mesure le désordre ou l'incertitude. Une entropie de 0 signifie également un nœud pur.
+    \item Pour la régression, on utilise des critères comme l'erreur quadratique moyenne (MSE).
+\end{itemize}
+
+L'algorithme de construction (comme CART) est \textit{greedy} (glouton):
+\begin{itemize}
+    \item Pour chaque feature, et pour chaque seuil possible, calculer la pureté de la division.
+    \item Prendre la meilleure combinaison (meilleure feature avec son meilleur seuil).
+    \item Diviser les données selon cette coupure et recommencer sur les sous-nœuds.
+\end{itemize}
+
+\subsection{Quand s'arrêter ?}
+Quand une feuille contient des exemples de plusieurs classes différentes, plusieurs stratégies sont possibles:
+\begin{itemize}
+    \item \textbf{Vote à la majorité simple}: La classe prédite est la classe majoritaire dans la feuille.
+    \item \textbf{Diviser encore}: Continuer à diviser jusqu'à ce que chaque feuille soit pure. Cela peut mener à un sur-apprentissage important.
+\end{itemize}
+En pratique, on utilise des hyper-paramètres pour contrôler la croissance de l'arbre, comme `max_depth` (profondeur maximale), `min_samples_split` (nombre minimum d'échantillons pour diviser un nœud), `min_samples_leaf` (nombre minimum d'échantillons dans une feuille).
+
+\begin{figure}[H]
+    \centering
+    
+    \includegraphics[width=\linewidth]{decision_surface_iris.png}
+    \caption{Surfaces de décision d'un arbre de décision pour le dataset Iris, en utilisant des paires de features. Les frontières sont orthogonales aux axes.}
+\end{figure}
+
+
+\section{Généralisation et Évaluation de Modèles}
+
+\subsection{La généralisation}
+L'objectif final d'un modèle d'apprentissage n'est pas de bien performer sur les données qu'il a déjà vues (\textit{training set}), mais d'avoir de bonnes performances sur de \textbf{nouvelles données}. C'est la capacité de \textbf{généralisation}. Minimiser simplement la fonction de coût $J(\theta, X_{train})$ n'est pas le véritable objectif.
+
+\subsection{Over-fitting et Under-fitting}
+\begin{itemize}
+    \item \textbf{Over-fitting (sur-apprentissage)}: Le modèle apprend "par cœur" les données d'entraînement, y compris le bruit. Il performe très bien sur le \textit{train set} mais mal sur de nouvelles données. Le modèle est trop complexe ou expressif pour la quantité de données disponible.
+    \item \textbf{Under-fitting (sous-apprentissage)}: Le modèle est trop simple pour capturer la structure des données. Il performe mal à la fois sur le \textit{train set} et sur les nouvelles données.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    
+    \includegraphics[width=\linewidth]{overfitting_example.png}
+    \caption{À gauche (N=15), un polynôme d'ordre 9 sur-apprend les données. À droite (N=100), avec plus de données, le même modèle apprend une fonction beaucoup plus proche de la vérité terrain. Plus de données limite l'overfitting.}
+\end{figure}
+
+\subsection{Mesurer l'over-fitting: Ensembles de données}
+Pour mesurer quantitativement la capacité de généralisation et l'overfitting, on divise nos données:
+\begin{itemize}
+    \item \textbf{Train set}: Ensemble d'entraînement, utilisé pour optimiser les paramètres du modèle $\theta$.
+    \item \textbf{Test set}: Ensemble de test, utilisé \textbf{une seule fois} à la fin pour mesurer la performance finale du modèle sur des données nouvelles.
+    \item \textbf{Validation set}: Ensemble de validation. Si on a des \textbf{hyper-paramètres} à régler (ex: le degré du polynôme, le taux d'apprentissage $\eta$), on ne peut pas utiliser le test set pour cela, car on finirait par "overfitter" les hyper-paramètres sur le test set. On utilise donc un ensemble de validation pour choisir les meilleurs hyper-paramètres.
+\end{itemize}
+
+La différence entre l'erreur sur le train-set et l'erreur sur le test-set est une mesure du sur-apprentissage.
+
+\begin{figure}[H]
+    \centering
+    
+    \includegraphics[width=0.7\linewidth]{learning_curve.png}
+    \caption{Courbe d'apprentissage typique (learning curve). Avec plus de données, l'erreur d'entraînement augmente (le modèle ne peut plus sur-apprendre) et l'erreur de test diminue. L'écart entre les deux (overfitting) se réduit.}
+\end{figure}
+
+\subsection{Cross-Validation}
+Quand on a peu de données, dédier une partie pour la validation peut être coûteux. La \textbf{validation croisée (K-fold)} est une technique pour palier à cela.
+\begin{enumerate}
+    \item On divise l'ensemble d'entraînement en $K$ "plis" (folds) de taille égale.
+    \item On entraîne le modèle $K$ fois. À chaque fois, on utilise $K-1$ plis pour l'entraînement et le pli restant pour la validation.
+    \item La performance de validation est la moyenne des performances sur les $K$ plis.
+\end{enumerate}
+Cela réduit le bruit lié à une découpe train/validation unique.
+
+\begin{figure}[H]
+    \centering
+    
+    \includegraphics[width=0.8\linewidth]{cross_validation.png}
+    \caption{Schéma de la validation croisée à 5 plis.}
+\end{figure}
+
+\subsection{Conclusion sur l'overfitting}
+\begin{itemize}
+    \item Faut-il chercher le minimum global de $J(\theta, X_{train})$ ? Non, car cela mène souvent à un over-fitting important.
+    \item Comment améliorer les performances ?
+    \begin{itemize}
+        \item \textbf{Beaucoup d'overfit ?} $\rightarrow$ Réduire l'expressivité du modèle (essayer des modèles plus simples), ajouter plus de données, ou utiliser de la régularisation.
+        \item \textbf{Pas/très peu d'overfit (et mauvaise performance) ?} $\rightarrow$ Le modèle est peut-être en under-fitting. Essayer des modèles plus expressifs.
+    \end{itemize}
+\end{itemize}
+
+\end{document}

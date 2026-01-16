@@ -1,0 +1,105 @@
+\documentclass{article}
+\usepackage{amssymb,amsmath,amsthm}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{float}
+\usepackage{fancyhdr}
+\usepackage{array}
+\usepackage{listings}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[margin=1in]{geometry}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+\newtheorem{solution}{Solution}
+\newtheorem{example}{Example}
+
+\begin{document}
+\sloppy
+
+\section{Introduction à la Théorie de la Mesure}
+\label{sec:introduction}
+Ce document de travail est dédié à l'étude de la Théorie de la Mesure, une branche fondamentale de l'analyse mathématique. Il établit les bases nécessaires pour la construction de l'intégrale de Lebesgue, généralisant ainsi l'intégrale de Riemann, et est crucial pour la théorie des probabilités et l'analyse fonctionnelle. Le matériel présenté ici est structuré pour couvrir les concepts clés de cette discipline. Pour des définitions, théorèmes et preuves spécifiques, veuillez fournir les notes, manuels ou autres ressources nécessaires.
+
+\section{Tribus et Espaces Mesurables}
+\label{sec:tribus}
+Dans cette section, nous introduisons les notions fondamentales de tribu (ou $\sigma$-algèbre) et d'espace mesurable. Ces concepts sont essentiels pour définir les ensembles sur lesquels une mesure pourra être appliquée.
+
+\subsection{Définition d'une Tribu}
+Une tribu est une collection d'ensembles qui satisfait à certaines propriétés de clôture, permettant de manipuler des unions, des intersections et des compléments d'ensembles de manière cohérente.
+
+\subsection{Espaces Mesurables}
+Un espace mesurable est un couple formé d'un ensemble et d'une tribu définie sur cet ensemble. C'est le cadre de base dans lequel toutes les constructions de la théorie de la mesure prennent place.
+
+\section{Mesures}
+\label{sec:mesures}
+Cette section explore la notion de mesure, qui attribue une "taille" ou un "volume" à des ensembles appartenant à une tribu.
+
+\subsection{Définition d'une Mesure}
+Une mesure est une application d'une tribu vers $[0, \infty]$ qui vérifie des propriétés d'additivité dénombrable.
+
+\subsection{Mesure de Lebesgue}
+La mesure de Lebesgue est un exemple fondamental de mesure sur l'espace euclidien $\mathbb{R}^n$, généralisant les notions de longueur, d'aire et de volume.
+
+\section{Fonctions Mesurables}
+\label{sec:fonctions}
+Nous définissons ici les fonctions mesurables, qui sont les fonctions "compatibles" avec la structure des espaces mesurables et essentielles pour l'intégration.
+
+\subsection{Définition d'une Fonction Mesurable}
+Une fonction est dite mesurable si la préimage de tout ensemble mesurable est elle-même un ensemble mesurable.
+
+\subsection{Propriétés des Fonctions Mesurables}
+Les fonctions mesurables possèdent des propriétés importantes, notamment en ce qui concerne la composition et les opérations algébriques.
+
+\section{Intégration de Lebesgue}
+\label{sec:integration}
+Cette section est consacrée à la construction de l'intégrale de Lebesgue, une généralisation puissante de l'intégrale de Riemann.
+
+\subsection{Intégrale des Fonctions Simples}
+La construction débute par l'intégration des fonctions simples, qui sont des combinaisons linéaires finies de fonctions indicatrices d'ensembles mesurables.
+
+\subsection{Intégrale des Fonctions Mesurables Positives}
+L'intégrale est ensuite étendue aux fonctions mesurables positives comme la borne supérieure des intégrales des fonctions simples qui les minorent.
+
+\subsection{Intégrale des Fonctions Générales}
+Enfin, l'intégrale est définie pour les fonctions mesurables de signe quelconque en les décomposant en leurs parties positive et négative.
+
+\section{Théorèmes de Convergence}
+\label{sec:convergence}
+Des théorèmes de convergence clés sont présentés ici, permettant d'intervertir les limites et les intégrales sous certaines conditions.
+
+\subsection{Théorème de Convergence Monotone}
+Le théorème de convergence monotone est fondamental pour l'intégration des fonctions mesurables positives.
+
+\subsection{Lemme de Fatou}
+Le lemme de Fatou fournit une inégalité reliant l'intégrale de la limite inférieure à la limite inférieure des intégrales.
+
+\subsection{Théorème de Convergence Dominée}
+Le théorème de convergence dominée est un outil puissant pour l'échange de limite et d'intégrale, nécessitant une fonction majorante intégrable.
+
+\section{Espaces $L^p$}
+\label{sec:lp_spaces}
+Cette section introduit les espaces $L^p$, des espaces fonctionnels importants en analyse.
+
+\subsection{Définition et Propriétés}
+Les espaces $L^p$ sont des espaces de fonctions dont la $p$-ième puissance de la valeur absolue est intégrable.
+
+\subsection{Inégalités Fondamentales}
+Des inégalités comme l'inégalité de Hölder et l'inégalité de Minkowski sont cruciales dans l'étude des espaces $L^p$.
+
+\section{Produits de Mesures et Théorème de Fubini}
+\label{sec:fubini}
+Nous explorons la construction de mesures sur des espaces produits et le théorème de Fubini, qui permet de calculer des intégrales multiples par des intégrales itérées.
+
+\subsection{Construction de la Mesure Produit}
+La mesure produit est définie sur une tribu produit, permettant d'intégrer des fonctions de plusieurs variables.
+
+\subsection{Théorème de Fubini-Tonelli}
+Le théorème de Fubini-Tonelli fournit les conditions sous lesquelles l'ordre d'intégration peut être interchangé pour des fonctions mesurables.
+
+\end{document}

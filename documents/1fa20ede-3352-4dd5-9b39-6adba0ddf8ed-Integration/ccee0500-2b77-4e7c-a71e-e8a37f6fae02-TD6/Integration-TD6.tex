@@ -1,0 +1,272 @@
+\documentclass{article}
+\usepackage{amssymb,amsmath,amsthm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{float}
+\usepackage{fancyhdr}
+\usepackage{array}
+\usepackage{listings}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[margin=1in]{geometry}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+\newtheorem{solution}{Solution}
+\newtheorem{example}{Example}
+
+\begin{document}
+\sloppy
+
+\section{Théorème de Convergence Dominée}
+
+\begin{theorem}[Théorème de Convergence Dominée de Lebesgue]
+Soit $(f_n)_n$ une suite de fonctions mesurables $f_n: E \to \mathbb{R}$.
+\begin{enumerate}
+    \item On suppose que $(f_n)$ converge simplement vers une fonction $f: E \to \mathbb{R}$, c'est-à-dire que pour presque tout $x \in E$, $\lim_{n \to \infty} f_n(x) = f(x)$.
+    \item On suppose qu'il existe une fonction $g \in \mathcal{L}^1(E)$ (intégrable sur E) telle que pour tout $n$, $|f_n(x)| \leq g(x)$ pour presque tout $x \in E$. (Hypothèse de domination)
+\end{enumerate}
+Alors $f \in \mathcal{L}^1(E)$ et on a :
+\[
+\lim_{n \to \infty} \int_E f_n(x) d\lambda(x) = \int_E \left(\lim_{n \to \infty} f_n(x)\right) d\lambda(x) = \int_E f(x) d\lambda(x)
+\]
+\end{theorem}
+
+\section{Exercices d'application}
+
+\subsection{Exercice 6.3}
+Soit $n \in \mathbb{N}^*$, et la suite de fonctions $(u_n)_n$ définie par $u_n(x) = n \mathbb{1}_{[n, n+1/n^2[}(x)$.
+On s'intéresse à l'interversion de la somme et de l'intégrale pour la série de fonctions $\sum_{n=1}^\infty u_n(x)$.
+
+\begin{solution}
+Les fonctions $u_n$ sont positives. On peut donc appliquer le théorème de convergence monotone (ou théorème de Beppo-Levi) pour les séries de fonctions positives. Ce théorème nous dit que l'on peut toujours intervertir la somme et l'intégrale :
+\[
+\int_{\mathbb{R}^+} \left( \sum_{n=1}^\infty u_n(x) \right) dx = \sum_{n=1}^\infty \left( \int_{\mathbb{R}^+} u_n(x) dx \right)
+\]
+Calculons le terme de droite. L'intégrale d'une fonction indicatrice est la mesure de l'ensemble sur lequel elle est définie, multipliée par la constante.
+\[
+\int_{\mathbb{R}^+} u_n(x) dx = \int_n^{n+1/n^2} n \, dx = n \times \left( (n + 1/n^2) - n \right) = n \times \frac{1}{n^2} = \frac{1}{n}.
+\]
+La somme des intégrales est donc :
+\[
+\sum_{n=1}^\infty \int_{\mathbb{R}^+} u_n(x) dx = \sum_{n=1}^\infty \frac{1}{n}.
+\]
+C'est la série harmonique, qui est divergente. On a donc :
+\[
+\sum_{n=1}^\infty \int u_n(x) dx = +\infty.
+\]
+Par le théorème de Beppo-Levi, on en déduit que l'intégrale de la somme est aussi infinie :
+\[
+\int_{\mathbb{R}^+} \left( \sum_{n=1}^\infty u_n(x) \right) dx = +\infty.
+\]
+La figure ci-dessous représente les premières fonctions $u_n$ de la suite.
+\end{solution}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{ex6_3_plot.png}
+    \caption{Représentation des fonctions $u_n(x)$ pour $n=1, 2, 3, 4$.}
+\end{figure}
+
+\subsection{Exercice 6.4}
+Calculer les limites suivantes :
+\begin{enumerate}
+    \item $\lim_{n\to\infty} \int_0^n \left(1 - \frac{x}{n}\right)^n e^{x/2} dx$
+    \item $\lim_{n\to\infty} \int_0^n \left(1 + \frac{x}{n}\right)^n e^{-2x} dx$
+\end{enumerate}
+
+\begin{solution}
+Pour les deux questions, nous allons utiliser le théorème de convergence dominée.
+\begin{enumerate}
+    \item Soit $f_n(x) = \left(1 - \frac{x}{n}\right)^n e^{x/2} \mathbb{1}_{[0, n]}(x)$.
+    
+    \textbf{Convergence simple :}
+    Pour un $x \geq 0$ fixé, pour $n$ assez grand ($n>x$), on a $\mathbb{1}_{[0, n]}(x) = 1$.
+    On sait que $\lim_{n\to\infty} \left(1 - \frac{x}{n}\right)^n = e^{-x}$.
+    Donc, la suite de fonctions $(f_n)$ converge simplement vers $f(x) = e^{-x} e^{x/2} = e^{-x/2}$ sur $[0, \infty[$.
+    
+    \textbf{Domination :}
+    Pour $t \in [0, 1]$, on a l'inégalité $1-t \leq e^{-t}$.
+    Pour $x \in [0, n]$, on a $x/n \in [0, 1]$, donc $1 - \frac{x}{n} \leq e^{-x/n}$.
+    En élevant à la puissance $n$ (la fonction $u \mapsto u^n$ est croissante sur $\mathbb{R}^+$), on obtient :
+    \[
+    \left(1 - \frac{x}{n}\right)^n \leq \left(e^{-x/n}\right)^n = e^{-x}.
+    \]
+    Ainsi, pour tout $x \geq 0$ et tout $n \in \mathbb{N}^*$ :
+    \[
+    |f_n(x)| \leq e^{-x} e^{x/2} = e^{-x/2}.
+    \]
+    La fonction dominante est $g(x) = e^{-x/2}$. Vérifions qu'elle est intégrable sur $[0, \infty[$ :
+    \[
+    \int_0^\infty e^{-x/2} dx = \left[ -2e^{-x/2} \right]_0^\infty = 0 - (-2) = 2 < \infty.
+    \]
+    La fonction $g$ est bien intégrable.
+    
+    \textbf{Conclusion :}
+    Les hypothèses du théorème de convergence dominée sont satisfaites. On peut donc intervertir la limite et l'intégrale :
+    \[
+    \lim_{n\to\infty} \int_0^n \left(1 - \frac{x}{n}\right)^n e^{x/2} dx = \int_0^\infty \lim_{n\to\infty} f_n(x) dx = \int_0^\infty e^{-x/2} dx = 2.
+    \]
+    
+    \item Soit $f_n(x) = \left(1 + \frac{x}{n}\right)^n e^{-2x} \mathbb{1}_{[0, n]}(x)$.
+    
+    \textbf{Convergence simple :}
+    Pour un $x \geq 0$ fixé, pour $n > x$, on a $\lim_{n\to\infty} \left(1 + \frac{x}{n}\right)^n = e^{x}$.
+    Donc, $(f_n)$ converge simplement vers $f(x) = e^x e^{-2x} = e^{-x}$ sur $[0, \infty[$.
+    
+    \textbf{Domination :}
+    Pour $t \geq 0$, on a l'inégalité $1+t \leq e^t$.
+    Pour $x \in [0, n]$, on a $x/n \geq 0$, donc $1 + \frac{x}{n} \leq e^{x/n}$.
+    En élevant à la puissance $n$ :
+    \[
+    \left(1 + \frac{x}{n}\right)^n \leq \left(e^{x/n}\right)^n = e^{x}.
+    \]
+    Ainsi, pour tout $x \geq 0$ et tout $n \in \mathbb{N}^*$ :
+    \[
+    |f_n(x)| \leq e^x e^{-2x} = e^{-x}.
+    \]
+    La fonction dominante est $g(x) = e^{-x}$. Elle est intégrable sur $[0, \infty[$ :
+    \[
+    \int_0^\infty e^{-x} dx = \left[ -e^{-x} \right]_0^\infty = 0 - (-1) = 1 < \infty.
+    \]
+    
+    \textbf{Conclusion :}
+    Par le théorème de convergence dominée :
+    \[
+    \lim_{n\to\infty} \int_0^n \left(1 + \frac{x}{n}\right)^n e^{-2x} dx = \int_0^\infty \lim_{n\to\infty} f_n(x) dx = \int_0^\infty e^{-x} dx = 1.
+    \]
+\end{enumerate}
+\end{solution}
+
+
+\subsection{Exercice 6.5}
+Calculer les limites des intégrales suivantes :
+\begin{enumerate}
+    \item $\lim_{n\to\infty} \int_0^1 \frac{\sqrt{n} \cos(x\sqrt{n})}{1+n\sqrt{x}} dx$
+    \item $\lim_{n\to\infty} \int_0^{\pi/2} (\sin x)^n dx$
+    \item $\lim_{n\to\infty} \int_0^{\pi^2/4} \cos(\sqrt{x+1/n}) dx$
+\end{enumerate}
+
+\begin{solution}
+\begin{enumerate}
+    \item Soit $f_n(x) = \frac{\sqrt{n} \cos(x\sqrt{n})}{1+n\sqrt{x}}$ sur $[0,1]$.
+
+    \textbf{Convergence simple :}
+    \begin{itemize}
+        \item Si $x=0$, $f_n(0) = \sqrt{n} \to \infty$ quand $n \to \infty$. Il y a un problème en un point.
+        \item Si $x \in (0, 1]$, le dénominateur est équivalent à $n\sqrt{x}$.
+        \[ f_n(x) \sim_{n\to\infty} \frac{\sqrt{n} \cos(x\sqrt{n})}{n\sqrt{x}} = \frac{\cos(x\sqrt{n})}{\sqrt{n}\sqrt{x}}. \]
+        Comme $|\cos(u)| \leq 1$, on a $|f_n(x)| \sim \frac{1}{\sqrt{n}\sqrt{x}} \to 0$.
+    \end{itemize}
+    La suite de fonctions $(f_n)$ converge simplement vers $f(x)=0$ pour tout $x \in (0, 1]$.
+    
+    \textbf{Domination :}
+    On cherche une majoration indépendante de $n$.
+    \[ |f_n(x)| = \frac{\sqrt{n} |\cos(x\sqrt{n})|}{1+n\sqrt{x}} \leq \frac{\sqrt{n}}{1+n\sqrt{x}}. \]
+    Pour $x \in (0, 1]$ fixé, étudions la fonction $\phi_x(t) = \frac{\sqrt{t}}{1+t\sqrt{x}}$ pour $t > 0$.
+    Sa dérivée est $\phi_x'(t) = \frac{1-t\sqrt{x}}{2\sqrt{t}(1+t\sqrt{x})^2}$. Elle s'annule pour $t\sqrt{x}=1$, soit $t=1/\sqrt{x}$.
+    La fonction atteint son maximum en $t=1/\sqrt{x}$, et ce maximum vaut :
+    \[ \phi_x(1/\sqrt{x}) = \frac{\sqrt{1/\sqrt{x}}}{1+(1/\sqrt{x})\sqrt{x}} = \frac{1/x^{1/4}}{1+1} = \frac{1}{2x^{1/4}}. \]
+    On a donc la domination :
+    \[ |f_n(x)| \leq \frac{1}{2x^{1/4}}. \]
+    La fonction $g(x) = \frac{1}{2x^{1/4}}$ est intégrable sur $[0,1]$ car c'est une intégrale de Riemann $\int_0^1 \frac{dx}{x^p}$ avec $p=1/4 < 1$.
+    
+    \textbf{Conclusion :}
+    Par le théorème de convergence dominée,
+    \[ \lim_{n\to\infty} \int_0^1 f_n(x) dx = \int_0^1 \lim_{n\to\infty} f_n(x) dx = \int_0^1 0 \, dx = 0. \]
+
+    \item Soit $f_n(x) = (\sin x)^n$ sur $[0, \pi/2]$.
+
+    \textbf{Convergence simple :}
+    \begin{itemize}
+        \item Si $x \in [0, \pi/2)$, on a $0 \leq \sin x < 1$, donc $\lim_{n\to\infty} (\sin x)^n = 0$.
+        \item Si $x = \pi/2$, on a $\sin(\pi/2)=1$, donc $\lim_{n\to\infty} (\sin(\pi/2))^n = \lim_{n\to\infty} 1^n = 1$.
+    \end{itemize}
+    La suite de fonctions $(f_n)$ converge simplement vers la fonction $f(x) = \mathbb{1}_{\{\pi/2\}}(x)$.
+    
+    \textbf{Domination :}
+    Pour tout $x \in [0, \pi/2]$ et pour tout $n \in \mathbb{N}$,
+    \[ |f_n(x)| = |(\sin x)^n| \leq 1^n = 1. \]
+    La fonction constante $g(x)=1$ est intégrable sur l'intervalle borné $[0, \pi/2]$.
+    
+    \textbf{Conclusion :}
+    Par le théorème de convergence dominée,
+    \[ \lim_{n\to\infty} \int_0^{\pi/2} (\sin x)^n dx = \int_0^{\pi/2} f(x) dx = \int_0^{\pi/2} \mathbb{1}_{\{\pi/2\}}(x) dx = 0. \]
+    (L'intégrale d'une fonction nulle partout sauf en un point est nulle).
+
+    \item Soit $f_n(x) = \cos(\sqrt{x+1/n})$ sur $[0, \pi^2/4]$.
+
+    \textbf{Convergence simple :}
+    Quand $n \to \infty$, $1/n \to 0$. Donc $x+1/n \to x$.
+    Les fonctions racine carrée et cosinus étant continues, on a :
+    \[ \lim_{n\to\infty} f_n(x) = \lim_{n\to\infty} \cos(\sqrt{x+1/n}) = \cos(\sqrt{x}). \]
+    La suite $(f_n)$ converge simplement vers $f(x) = \cos(\sqrt{x})$.
+    
+    \textbf{Domination :}
+    Pour tout $x \in [0, \pi^2/4]$ et tout $n \in \mathbb{N}^*$,
+    \[ |f_n(x)| = |\cos(\sqrt{x+1/n})| \leq 1. \]
+    La fonction constante $g(x)=1$ est intégrable sur l'intervalle borné $[0, \pi^2/4]$.
+
+    \textbf{Conclusion :}
+    Par le théorème de convergence dominée,
+    \[ \lim_{n\to\infty} \int_0^{\pi^2/4} \cos(\sqrt{x+1/n}) dx = \int_0^{\pi^2/4} \cos(\sqrt{x}) dx. \]
+    Calculons cette dernière intégrale par changement de variable. Posons $u = \sqrt{x}$, d'où $x=u^2$ et $dx=2u\,du$.
+    \begin{itemize}
+        \item Si $x=0$, alors $u=0$.
+        \item Si $x=\pi^2/4$, alors $u=\pi/2$.
+    \end{itemize}
+    \begin{align*}
+    \int_0^{\pi^2/4} \cos(\sqrt{x}) dx &= \int_0^{\pi/2} \cos(u) (2u) du \\
+    &= [2u \sin(u)]_0^{\pi/2} - \int_0^{\pi/2} 2\sin(u) du \quad \text{(par intégration par parties)} \\
+    &= \left(2\frac{\pi}{2}\sin(\frac{\pi}{2}) - 0\right) - [-2\cos(u)]_0^{\pi/2} \\
+    &= \pi - (-2\cos(\pi/2) - (-2\cos(0))) \\
+    &= \pi - (0 + 2) = \pi-2.
+    \end{align*}
+\end{enumerate}
+\end{solution}
+
+\section{Aparté : Série de Riemann}
+
+\subsection{Convergence de la série $\sum_{k=1}^{\infty} \frac{1}{k^2}$}
+
+\begin{proposition}
+La série de Riemann $\sum_{k=1}^{\infty} \frac{1}{k^2}$ est convergente.
+\end{proposition}
+
+\begin{proof}
+On utilise une comparaison avec une intégrale. Soit la fonction $f(x) = \frac{1}{x^2}$, qui est continue, positive et décroissante sur $[1, \infty[$.
+
+Pour tout entier $n \ge 1$, on considère l'intervalle $[n, n+1]$.
+Comme $f$ est décroissante, pour tout $x \in [n, n+1]$, on a :
+\[ f(n+1) \le f(x) \le f(n) \]
+\[ \frac{1}{(n+1)^2} \le \frac{1}{x^2} \le \frac{1}{n^2} \]
+En intégrant cette inégalité sur $[n, n+1]$, on obtient :
+\[ \int_n^{n+1} \frac{1}{(n+1)^2} dx \le \int_n^{n+1} \frac{1}{x^2} dx \le \int_n^{n+1} \frac{1}{n^2} dx \]
+\[ \frac{1}{(n+1)^2} \le \int_n^{n+1} \frac{1}{x^2} dx \le \frac{1}{n^2} \]
+En sommant l'inégalité de gauche de $n=1$ à $N-1$ :
+\[ \sum_{n=1}^{N-1} \frac{1}{(n+1)^2} \le \sum_{n=1}^{N-1} \int_n^{n+1} \frac{1}{x^2} dx \]
+\[ \sum_{k=2}^{N} \frac{1}{k^2} \le \int_1^{N} \frac{1}{x^2} dx \]
+Calculons l'intégrale :
+\[ \int_1^{N} \frac{1}{x^2} dx = \left[ -\frac{1}{x} \right]_1^N = -\frac{1}{N} - (-1) = 1 - \frac{1}{N}. \]
+On a donc $\sum_{k=2}^{N} \frac{1}{k^2} \le 1 - \frac{1}{N} < 1$.
+La suite des sommes partielles $S_N = \sum_{k=1}^{N} \frac{1}{k^2}$ est une suite croissante (car les termes sont positifs) et majorée :
+\[ S_N = 1 + \sum_{k=2}^{N} \frac{1}{k^2} \le 1 + 1 = 2. \]
+Étant croissante et majorée, la suite $(S_N)$ converge. Donc, la série $\sum \frac{1}{k^2}$ converge.
+\end{proof}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{riemann_comparison.png}
+    \caption{Illustration graphique de la preuve de convergence de la série $\sum 1/k^2$ par la méthode de comparaison avec une intégrale.}
+\end{figure}
+
+
+\end{document}

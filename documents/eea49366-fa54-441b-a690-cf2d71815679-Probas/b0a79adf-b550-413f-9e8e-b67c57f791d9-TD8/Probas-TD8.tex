@@ -1,0 +1,243 @@
+\documentclass{article}
+\usepackage{amssymb,amsmath,amsthm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{float}
+\usepackage{fancyhdr}
+\usepackage{array}
+\usepackage{listings}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[margin=1in]{geometry}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+\newtheorem{solution}{Solution}
+\newtheorem{example}{Example}
+
+\begin{document}
+\sloppy
+
+\section*{Exercice 1: De Markov à Chernoff}
+
+\subsection*{Question 1}
+\begin{solution}
+Soit $X$ une variable aléatoire à valeurs dans $\mathbb{R}$, et soient $\alpha > 0$ et $t > 0$.
+L'espérance de $|X|^\alpha$ est donnée par $\mathbb{E}[|X|^\alpha] = \int_{\Omega} |X(\omega)|^\alpha d\mathbb{P}(\omega)$.
+On peut décomposer l'intégrale sur l'ensemble de l'univers $\Omega$ en deux parties :
+\[
+\mathbb{E}[|X|^\alpha] = \int_{\{|X| \ge t\}} |X|^\alpha d\mathbb{P} + \int_{\{|X| < t\}} |X|^\alpha d\mathbb{P}
+\]
+Comme $|X|^\alpha \ge 0$, l'intégrale sur $\{|X| < t\}$ est positive ou nulle. On a donc :
+\[
+\mathbb{E}[|X|^\alpha] \ge \int_{\{|X| \ge t\}} |X|^\alpha d\mathbb{P}
+\]
+Sur l'événement $\{|X| \ge t\}$, on a par définition $|X|^\alpha \ge t^\alpha$. Ainsi :
+\[
+\int_{\{|X| \ge t\}} |X|^\alpha d\mathbb{P} \ge \int_{\{|X| \ge t\}} t^\alpha d\mathbb{P} = t^\alpha \int_{\{|X| \ge t\}} d\mathbb{P} = t^\alpha \mathbb{P}(|X| \ge t)
+\]
+En combinant les inégalités, on obtient :
+\[
+\mathbb{E}[|X|^\alpha] \ge t^\alpha \mathbb{P}(|X| \ge t)
+\]
+Ce qui donne, en divisant par $t^\alpha > 0$ :
+\[
+\mathbb{P}(|X| \ge t) \le \frac{1}{t^\alpha} \mathbb{E}[|X|^\alpha]
+\]
+C'est l'inégalité de Markov généralisée.
+\end{solution}
+
+\subsection*{Question 2}
+\begin{solution}
+Soit $\lambda > 0$. La fonction exponentielle $x \mapsto e^x$ est strictement croissante sur $\mathbb{R}$. Par conséquent, pour tout $t \in \mathbb{R}$:
+\[
+X \ge t \iff \lambda X \ge \lambda t \iff e^{\lambda X} \ge e^{\lambda t}
+\]
+Donc, les événements $\{X \ge t\}$ et $\{e^{\lambda X} \ge e^{\lambda t}\}$ sont identiques, et leurs probabilités sont égales :
+\[
+\mathbb{P}(X \ge t) = \mathbb{P}(e^{\lambda X} \ge e^{\lambda t})
+\]
+La variable aléatoire $Y = e^{\lambda X}$ est positive. On peut lui appliquer l'inégalité de Markov (cas $\alpha=1$ de la question 1) avec le seuil $s = e^{\lambda t} > 0$:
+\[
+\mathbb{P}(Y \ge s) \le \frac{\mathbb{E}[Y]}{s}
+\]
+En substituant $Y$ et $s$, on obtient :
+\[
+\mathbb{P}(e^{\lambda X} \ge e^{\lambda t}) \le \frac{\mathbb{E}[e^{\lambda X}]}{e^{\lambda t}}
+\]
+Finalement, on a :
+\[
+\mathbb{P}(X \ge t) \le e^{-\lambda t} \mathbb{E}[e^{\lambda X}]
+\]
+C'est l'inégalité de Chernoff.
+\end{solution}
+
+\subsection*{Question 3}
+\begin{solution}
+Soit $S_n = X_1 + \dots + X_n$. On cherche à majorer $\mathbb{P}(S_n/n \ge t)$.
+Pour tout $\lambda > 0$, l'événement $\{S_n/n \ge t\}$ est équivalent à $\{S_n \ge nt\}$, qui est lui-même équivalent à $\{e^{\lambda S_n} \ge e^{\lambda n t}\}$.
+En appliquant l'inégalité de Chernoff de la question 2 à la variable aléatoire $S_n$ et au seuil $nt$ :
+\[
+\mathbb{P}(S_n/n \ge t) = \mathbb{P}(S_n \ge nt) \le e^{-\lambda n t} \mathbb{E}[e^{\lambda S_n}]
+\]
+Calculons l'espérance $\mathbb{E}[e^{\lambda S_n}]$.
+\[
+\mathbb{E}[e^{\lambda S_n}] = \mathbb{E}[e^{\lambda (X_1 + \dots + X_n)}] = \mathbb{E}[e^{\lambda X_1} e^{\lambda X_2} \cdots e^{\lambda X_n}]
+\]
+Les variables $X_1, \dots, X_n$ sont indépendantes, donc l'espérance du produit est le produit des espérances :
+\[
+\mathbb{E}[e^{\lambda S_n}] = \mathbb{E}[e^{\lambda X_1}] \mathbb{E}[e^{\lambda X_2}] \cdots \mathbb{E}[e^{\lambda X_n}]
+\]
+De plus, les variables sont identiquement distribuées, donc $\mathbb{E}[e^{\lambda X_i}] = \mathbb{E}[e^{\lambda X_1}]$ pour tout $i$.
+\[
+\mathbb{E}[e^{\lambda S_n}] = (\mathbb{E}[e^{\lambda X_1}])^n
+\]
+En substituant ce résultat dans l'inégalité, on obtient :
+\begin{align*}
+\mathbb{P}(S_n/n \ge t) &\le e^{-\lambda n t} (\mathbb{E}[e^{\lambda X_1}])^n \\
+&= (e^{-\lambda t} \mathbb{E}[e^{\lambda X_1}])^n \\
+&= (\exp(-\lambda t + \ln(\mathbb{E}[e^{\lambda X_1}])))^n \\
+&= \exp(-n(\lambda t - \ln(\mathbb{E}[e^{\lambda X_1}])))
+\end{align*}
+Cette inégalité est vraie pour tout $\lambda > 0$. Pour obtenir la meilleure majoration possible, on peut prendre l'infimum sur tous les $\lambda > 0$.
+\[
+\mathbb{P}(S_n/n \ge t) \le \inf_{\lambda > 0} \exp(-n(\lambda t - \ln(\mathbb{E}[e^{\lambda X_1}])))
+\]
+L'infimum d'une exponentielle est l'exponentielle du suprémum de l'opposé de l'argument:
+\[
+\mathbb{P}(S_n/n \ge t) \le \exp\left(-n \sup_{\lambda > 0} (\lambda t - \ln(\mathbb{E}[e^{\lambda X_1}]))\right)
+\]
+\end{solution}
+
+\section*{Exercice 2: La loi de Cauchy}
+La densité d'une variable aléatoire suivant la loi de Cauchy de paramètre $a>0$, notée $C(a)$, est donnée par $h_a(x) = \frac{a}{\pi(a^2+x^2)}$ pour $x \in \mathbb{R}$.
+
+\subsection*{Question 1}
+\begin{solution}
+Pour déterminer la loi de $\bar{X}_n = S_n/n$, nous allons d'abord trouver la loi de la somme $S_n$.
+On admet le résultat suivant sur la somme de deux variables de Cauchy indépendantes : si $X \sim C(a)$ et $Y \sim C(b)$ sont indépendantes, alors leur somme $X+Y$ suit une loi de Cauchy de paramètre $a+b$, i.e., $X+Y \sim C(a+b)$.
+Ce résultat se démontre en calculant la convolution des densités de $X$ et $Y$.
+
+Les variables $X_1, \dots, X_n$ sont indépendantes et identiquement distribuées selon la loi $C(a)$. Par une récurrence immédiate, on peut montrer que la somme $S_n = X_1 + \dots + X_n$ suit une loi de Cauchy de paramètre $na$.
+$S_n \sim C(na)$. La densité de $S_n$ est donc $f_{S_n}(x) = \frac{na}{\pi((na)^2+x^2)}$.
+
+Déterminons maintenant la loi de $\bar{X}_n = S_n/n$ en utilisant la méthode de la fonction muette. Soit $g$ une fonction continue et bornée de $\mathbb{R}$ dans $\mathbb{R}$.
+\begin{align*}
+\mathbb{E}[g(\bar{X}_n)] &= \mathbb{E}[g(S_n/n)] \\
+&= \int_{-\infty}^{+\infty} g(x/n) f_{S_n}(x) dx \\
+&= \int_{-\infty}^{+\infty} g(x/n) \frac{na}{\pi((na)^2+x^2)} dx
+\end{align*}
+Effectuons le changement de variable $y = x/n$, ce qui implique $x=ny$ et $dx = n dy$.
+\begin{align*}
+\mathbb{E}[g(\bar{X}_n)] &= \int_{-\infty}^{+\infty} g(y) \frac{na}{\pi((na)^2+(ny)^2)} n dy \\
+&= \int_{-\infty}^{+\infty} g(y) \frac{n^2a}{\pi(n^2a^2+n^2y^2)} dy \\
+&= \int_{-\infty}^{+\infty} g(y) \frac{n^2a}{\pi n^2(a^2+y^2)} dy \\
+&= \int_{-\infty}^{+\infty} g(y) \frac{a}{\pi(a^2+y^2)} dy
+\end{align*}
+On reconnaît l'espérance de $g(Y)$ où $Y$ est une variable aléatoire de loi $C(a)$.
+Par conséquent, pour tout $n \ge 1$, la variable aléatoire $\bar{X}_n = S_n/n$ suit la loi de Cauchy de paramètre $a$, $C(a)$.
+\end{solution}
+
+\subsection*{Question 2}
+\begin{solution}
+La suite $(\bar{X}_n)_{n \ge 1}$ converge en probabilité vers une constante $c$ si et seulement si pour tout $\epsilon > 0$, $\lim_{n \to \infty} \mathbb{P}(|\bar{X}_n - c| \ge \epsilon) = 0$.
+D'après la question précédente, la loi de $\bar{X}_n$ est la loi de Cauchy $C(a)$ pour tout $n \ge 1$. Cette loi ne dépend pas de $n$.
+Ainsi, la probabilité $\mathbb{P}(|\bar{X}_n - c| \ge \epsilon)$ est constante pour tout $n$:
+\[
+\mathbb{P}(|\bar{X}_n - c| \ge \epsilon) = \int_{|x-c| \ge \epsilon} \frac{a}{\pi(a^2+x^2)} dx
+\]
+Cette intégrale est une constante strictement positive (car la densité est non nulle sur un intervalle de mesure non nulle) et ne tend donc pas vers 0 quand $n \to \infty$.
+La suite $(S_n/n)_{n \ge 1}$ ne converge donc pas en probabilité.
+\end{solution}
+
+\subsection*{Question 3}
+\begin{solution}
+La loi forte des grands nombres de Kolmogorov stipule que si les $(X_n)$ sont i.i.d. et si $\mathbb{E}[|X_1|] < +\infty$, alors $\bar{X}_n$ converge presque sûrement vers $\mathbb{E}[X_1]$. Vérifions l'hypothèse sur l'espérance.
+\begin{align*}
+\mathbb{E}[|X_1|] &= \int_{-\infty}^{+\infty} |x| h_a(x) dx = \int_{-\infty}^{+\infty} |x| \frac{a}{\pi(a^2+x^2)} dx \\
+&= \frac{2a}{\pi} \int_{0}^{+\infty} \frac{x}{a^2+x^2} dx \quad \text{(par parité de l'intégrande)} \\
+&= \frac{a}{\pi} \left[ \ln(a^2+x^2) \right]_0^{+\infty} \\
+&= \frac{a}{\pi} \lim_{A \to \infty} [\ln(a^2+x^2)]_0^A \\
+&= \frac{a}{\pi} \lim_{A \to \infty} (\ln(a^2+A^2) - \ln(a^2)) = +\infty
+\end{align*}
+L'espérance de $|X_1|$ est infinie. L'hypothèse de la loi forte des grands nombres n'est pas vérifiée, ce qui est cohérent avec le fait que $\bar{X}_n$ ne converge pas.
+\end{solution}
+
+\subsection*{Question 4}
+\begin{solution}
+Cet exercice sur la loi de Cauchy est une illustration de l'importance de l'hypothèse $\mathbb{E}[|X_1|] < +\infty$ dans la loi des grands nombres. Nous avons un cas concret où cette condition n'est pas remplie et où la conclusion de la loi (la convergence de la moyenne empirique) est fausse. La moyenne $\bar{X}_n$ ne se stabilise pas autour d'une valeur, mais sa distribution reste une loi de Cauchy $C(a)$ pour tout $n$.
+La raison intuitive est que la loi de Cauchy a des "queues épaisses", ce qui signifie que la probabilité d'observer des valeurs très grandes (en valeur absolue) n'est pas négligeable. Ces valeurs extrêmes, bien que rares, sont suffisamment influentes pour déstabiliser la moyenne empirique et l'empêcher de converger. L'exercice suivant formalise le fait que la condition $\mathbb{E}[|X_1|] < +\infty$ est en fait nécessaire pour la loi forte des grands nombres.
+\end{solution}
+
+\section*{Exercice 3: Sur l'hypothèse $\mathbb{E}[|X_1|] < +\infty$}
+
+\subsection*{Question 1}
+\begin{solution}
+Par définition, $S_n = \sum_{i=1}^n X_i$ et $S_{n-1} = \sum_{i=1}^{n-1} X_i$ pour $n \ge 2$.
+Donc, $S_n = S_{n-1} + X_n$, ce qui implique $X_n = S_n - S_{n-1}$.
+Pour $n=1$, on a $S_1 = X_1$.
+\end{solution}
+
+\subsection*{Question 2}
+\begin{solution}
+Supposons que pour un $\omega \in \Omega$, la suite numérique $(S_n(\omega)/n)_{n \ge 1}$ converge vers une limite $\ell(\omega)$.
+On a :
+\[
+\frac{X_n(\omega)}{n} = \frac{S_n(\omega) - S_{n-1}(\omega)}{n} = \frac{S_n(\omega)}{n} - \frac{S_{n-1}(\omega)}{n}
+\]
+On peut réécrire le second terme :
+\[
+\frac{S_{n-1}(\omega)}{n} = \frac{n-1}{n} \frac{S_{n-1}(\omega)}{n-1}
+\]
+Quand $n \to \infty$, on a $\frac{S_n(\omega)}{n} \to \ell(\omega)$. Comme $n-1 \to \infty$, la suite extraite $\frac{S_{n-1}(\omega)}{n-1}$ converge également vers $\ell(\omega)$. De plus, $\frac{n-1}{n} \to 1$.
+Par les opérations sur les limites, on a donc :
+\[
+\lim_{n \to \infty} \frac{X_n(\omega)}{n} = \lim_{n \to \infty} \frac{S_n(\omega)}{n} - \lim_{n \to \infty} \left( \frac{n-1}{n} \frac{S_{n-1}(\omega)}{n-1} \right) = \ell(\omega) - (1 \cdot \ell(\omega)) = 0
+\]
+Ainsi, si $S_n/n$ converge, alors $X_n/n$ converge vers 0.
+\end{solution}
+
+\subsection*{Question 3}
+\begin{solution}
+Soit $A = \{ \omega \in \Omega \mid S_n(\omega)/n \text{ converge} \}$ et $B = \{ \omega \in \Omega \mid X_n(\omega)/n \to 0 \}$.
+La question 2 a montré que $A \subseteq B$. Par conséquent, $\mathbb{P}(A) \le \mathbb{P}(B)$.
+Si on suppose que $\mathbb{P}(S_n/n \text{ converge}) > 0$, i.e. $\mathbb{P}(A) > 0$, alors on a aussi $\mathbb{P}(B) > 0$.
+
+Considérons maintenant l'événement $\{ |X_n| \ge n \text{ i.s.} \}$, qui est l'ensemble des $\omega$ pour lesquels l'inégalité $|X_n(\omega)| \ge n$ est vraie pour une infinité d'indices $n$.
+Si $\omega \in \{ |X_n| \ge n \text{ i.s.} \}$, alors pour une infinité de $n$, on a $|\frac{X_n(\omega)}{n}| \ge 1$.
+Une suite qui a une infinité de termes supérieurs ou égaux à 1 en valeur absolue ne peut pas converger vers 0. Donc, si $\omega \in \{ |X_n| \ge n \text{ i.s.} \}$, alors $\frac{X_n(\omega)}{n}$ ne tend pas vers 0.
+Ceci montre l'inclusion d'événements : $\{ |X_n| \ge n \text{ i.s.} \} \subseteq \{ X_n/n \not\to 0 \} = B^c$.
+En passant aux probabilités :
+\[
+\mathbb{P}(|X_n| \ge n \text{ i.s.}) \le \mathbb{P}(B^c) = 1 - \mathbb{P}(B)
+\]
+Si $\mathbb{P}(S_n/n \text{ converge}) > 0$, on a vu que $\mathbb{P}(B) > 0$.
+Il s'ensuit que $1 - \mathbb{P}(B) < 1$.
+On a donc bien $\mathbb{P}(|X_n| \ge n \text{ i.s.}) < 1$.
+\end{solution}
+
+\subsection*{Question 4}
+\begin{solution}
+Discutons le lien entre l'hypothèse $\mathbb{E}[|X_1|] < \infty$ et la loi forte des grands nombres.
+Pour une variable aléatoire positive $Y$, on a la formule $\mathbb{E}[Y] = \int_0^\infty \mathbb{P}(Y \ge t) dt$.
+Appliquons ceci à $|X_1|$. L'intégrale $\int_0^\infty \mathbb{P}(|X_1| \ge t) dt$ est de même nature (finie ou infinie) que la série $\sum_{n=1}^\infty \mathbb{P}(|X_1| \ge n)$.
+Donc, $\mathbb{E}[|X_1|] = \infty \iff \sum_{n=1}^\infty \mathbb{P}(|X_1| \ge n) = \infty$.
+
+Les variables $(X_n)$ sont i.i.d., donc $\mathbb{P}(|X_n| \ge n) = \mathbb{P}(|X_1| \ge n)$.
+Ainsi, si $\mathbb{E}[|X_1|] = \infty$, alors $\sum_{n=1}^\infty \mathbb{P}(|X_n| \ge n) = \infty$.
+Les événements $A_n = \{ |X_n| \ge n \}$ sont indépendants car les variables $X_n$ le sont.
+Le second lemme de Borel-Cantelli affirme que si $(A_n)$ est une suite d'événements indépendants telle que $\sum_{n=1}^\infty \mathbb{P}(A_n) = \infty$, alors $\mathbb{P}(A_n \text{ i.s.}) = 1$.
+En appliquant ce lemme, on conclut que si $\mathbb{E}[|X_1|] = \infty$, alors $\mathbb{P}(|X_n| \ge n \text{ i.s.}) = 1$.
+
+D'après la question 3, on a la contraposée : si $\mathbb{P}(|X_n| \ge n \text{ i.s.}) = 1$, alors on doit avoir $\mathbb{P}(S_n/n \text{ converge}) = 0$.
+
+En conclusion, si $\mathbb{E}[|X_1|] = \infty$, alors la moyenne empirique $S_n/n$ converge presque sûrement vers une limite avec une probabilité nulle. La convergence presque sûre n'a pas lieu. Cela montre que la condition $\mathbb{E}[|X_1|] < \infty$ est une condition \textbf{nécessaire} pour la loi forte des grands nombres de Kolmogorov.
+\end{solution}
+
+\end{document}
